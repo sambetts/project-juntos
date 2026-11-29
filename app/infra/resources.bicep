@@ -29,6 +29,12 @@ param budgetStart string
 
 // Production names, without a random suffix (D-057): the web app's name is the site's address, name.azurewebsites.net.
 // Web app and SQL server names are global across Azure; if one is taken in another subscription, pass webAppName.
+@description('Azure Communication Services endpoint for alert emails (email.bicep, B-105); empty sends nothing.')
+param emailEndpoint string = 'https://acs-compicasa-prod.europe.communication.azure.com'
+
+@description('The sender address on the verified domain (B-105).')
+param emailFrom string = 'no-reply@compicasa.com'
+
 @description('The web app, and so the address <name>.azurewebsites.net (D-057).')
 param webAppName string = name
 var dbName = 'sqldb-${name}'
@@ -166,6 +172,10 @@ resource web 'Microsoft.Web/sites@2023-12-01' = {
         { name: 'Demo__RefreshDaily', value: 'true' }
         { name: 'Homes__Stopped', value: homesStopped }
         { name: 'Admin__AccountIds', value: adminAccountIds }
+        // Alert emails to the admins through Azure Communication Services (email.bicep, B-105).
+        { name: 'Email__Endpoint', value: emailEndpoint }
+        { name: 'Email__From', value: emailFrom }
+        { name: 'Email__SiteUrl', value: 'https://compicasa.com' }
         // No made-up homes on the live site: the crawler fills the index (F-019).
         { name: 'Homes__Demo', value: 'false' }
         // No made-up people on the live site either: real people meet only real people (D-059, D-061).
@@ -213,6 +223,9 @@ resource test 'Microsoft.Web/sites/slots@2023-12-01' = if (testSlot) {
         { name: 'Auth__Erase__ClientSecret', value: eraseClientSecret }
         // Made-up people and homes on (D-060), whatever production does at release (D-059).
         { name: 'People__Demo', value: 'true' }
+        { name: 'Email__Endpoint', value: emailEndpoint }
+        { name: 'Email__From', value: emailFrom }
+        { name: 'Email__SiteUrl', value: 'https://${webAppName}-test.azurewebsites.net' }
         { name: 'Demo__RefreshDaily', value: 'true' }
         { name: 'Homes__Demo', value: 'true' }
         { name: 'Homes__Stopped', value: homesStopped }
@@ -235,7 +248,7 @@ resource sticky 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: web
   name: 'slotConfigNames'
   properties: {
-    appSettingNames: [ 'ConnectionStrings__Db', 'People__Demo', 'Homes__Demo', 'Demo__RefreshDaily', 'WEBJOBS_STOPPED', 'Admin__AccountIds' ]
+    appSettingNames: [ 'ConnectionStrings__Db', 'People__Demo', 'Homes__Demo', 'Demo__RefreshDaily', 'WEBJOBS_STOPPED', 'Admin__AccountIds', 'Email__SiteUrl' ]
   }
 }
 

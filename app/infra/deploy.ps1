@@ -92,6 +92,28 @@ if ($Infra) {
     }
   }
 
+  # Email from compicasa.com (B-105): the ACS resources (email.bicep), linked to the domain once Cloudflare's records
+  # have verified it. Until then the app sends nothing and logs that.
+  if ($WebApp -eq 'compicasa') {
+    $domainId = "/subscriptions/$Subscription/resourceGroups/$rg/providers/Microsoft.Communication/emailServices/ecs-compicasa-prod/domains/compicasa.com"
+    $dom = az resource show --ids $domainId --api-version 2023-04-01 -o json 2>$null | ConvertFrom-Json
+    $kinds = @('Domain', 'SPF', 'DKIM', 'DKIM2')
+    $pending = if ($dom) { @($kinds | Where-Object { $dom.properties.verificationStates.$_.status -ne 'Verified' }) } else { $kinds }
+    Invoke-Az deployment group create -g $rg --subscription $Subscription -n compicasa-email --template-file (Join-Path $PSScriptRoot 'email.bicep') `
+      -p "linkDomain=$(if ($pending.Count -eq 0) { 'true' } else { 'false' })" -o none
+    if ($pending.Count -eq 0) { Write-Host 'Email: compicasa.com verified and linked; no-reply@compicasa.com sends.' }
+    else {
+      $dom = Invoke-Az resource show --ids $domainId --api-version 2023-04-01 -o json | ConvertFrom-Json
+      foreach ($k in $pending) {
+        if ($dom.properties.verificationStates.$k.status -ne 'VerificationRequested') {
+          Invoke-Az resource invoke-action --ids $domainId --action initiateVerification --api-version 2023-04-01 --request-body (@{ verificationType = $k } | ConvertTo-Json -Compress) -o none
+        }
+      }
+      Write-Host "Email: compicasa.com not verified yet ($($pending -join ', ')); run -Infra again once it is. Records for Cloudflare (DNS only; keep ONE SPF record, adding include:spf.protection.outlook.com to Cloudflare's):"
+      $dom.properties.verificationRecords.PSObject.Properties | ForEach-Object { Write-Host "  $($_.Value.type) $($_.Value.name) -> $($_.Value.value)" }
+    }
+  }
+
   # Give the web app's managed identity its own database user (read, write, create its tables). Needs a
   # temporary firewall opening for this machine, removed straight after.
   $ip = (Invoke-RestMethod 'https://api.ipify.org').Trim()

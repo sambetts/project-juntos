@@ -318,7 +318,7 @@ public static class Social
             return Results.NoContent();
         });
 
-        me.MapPost("/reports", async (ReportRequest r, HttpContext http, AppDb db, TimeProvider clock) =>
+        me.MapPost("/reports", async (ReportRequest r, HttpContext http, AppDb db, TimeProvider clock, AdminAlerts alerts) =>
         {
             if (await OnboardedAsync(http, db) is not { } a) return Results.Unauthorized();
             var about = r.About ?? "";
@@ -329,6 +329,7 @@ public static class Social
             var now = clock.GetUtcNow();
             db.Reports.Add(new Report { FromId = a.Id, AboutId = about, Thread = r.Thread is { Length: <= 90 } t ? t : null, Reason = r.Reason, Note = note.Length > 0 ? note : null, At = now });
             await db.SaveChangesAsync(http.RequestAborted);
+            alerts.Notify(AdminAlerts.Kind.Report);
             if (r.Block) await BlockAsync(db, a.Id, about, now, http.RequestAborted);
             return Results.NoContent();
         });

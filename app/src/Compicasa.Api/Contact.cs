@@ -88,7 +88,7 @@ public static class Contact
         var cfg = app.Configuration;
 
         // Open to anyone, signed in or not: the contact point has to be reachable without an account.
-        app.MapPost("/api/contact", async (ContactRequest r, HttpContext http, AppDb db, TimeProvider clock) =>
+        app.MapPost("/api/contact", async (ContactRequest r, HttpContext http, AppDb db, TimeProvider clock, AdminAlerts alerts) =>
         {
             if (!string.IsNullOrEmpty(r.Website)) return Results.NoContent();
             var email = Accounts.NormaliseEmail(r.Email);
@@ -105,6 +105,7 @@ public static class Contact
                 Topic = r.Topic, Body = body, Lang = r.Lang == "en" ? "en" : "es",
             });
             await db.SaveChangesAsync(http.RequestAborted);
+            alerts.Notify(AdminAlerts.Kind.Contact);
             return Results.NoContent();
         }).RequireRateLimiting("contact");
 

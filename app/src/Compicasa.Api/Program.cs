@@ -47,6 +47,10 @@ builder.Services.AddScoped<DemoData>();
 // Removing External ID sign-in records when an account is deleted (B-039).
 builder.Services.AddHttpClient("graph", c => c.Timeout = TimeSpan.FromSeconds(20));
 builder.Services.AddSingleton<SignInEraser>();
+// Alert emails to the admins (B-105): new contact messages and reports.
+builder.Services.AddSingleton<IEmailSender, AcsEmailSender>();
+builder.Services.AddSingleton<AdminAlerts>();
+builder.Services.AddHostedService<AdminAlertWorker>();
 if (cfg.GetValue("Auth:Erase:Worker", true)) builder.Services.AddHostedService<SignInErasureWorker>();
 if (cfg.GetValue("Demo:RefreshDaily", true) && DemoData.Enabled(cfg)) builder.Services.AddHostedService<DemoRefreshWorker>();
 
