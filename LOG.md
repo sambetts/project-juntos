@@ -2,6 +2,25 @@
 
 Newest first. Add an entry at the end of every session (`templates/session-handoff.md`). Don't edit old entries; correct them in a new one.
 
+## 2026-11-29 · Session 40: compicasa.com connected
+**Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; the Builder for Azure, sign-in and code; the CEO for D-063
+**Mode:** Build (D-023), within D-027 · **Copy used:** canonical repository (D-022), `main`
+**Started from:** STATE.md "Last updated 2026-11-28 after Session 39, second part" and the Session 39 (deploy) entry. Sam: "compicasa.com domain bought on cloudflare. What next?"
+**Goals:** 1. F-014: connect the domain to the site.
+**Needs Sam:** F-014 still open for the trademark searches and compicasa.es; allow the push (the tool's safety check blocked it); B-105 email on the domain proposed.
+**Did**
+- Checked (Verified, 2026-11-29): the domain's name servers are Cloudflare's; the web app's plan is PremiumV2, so managed certificates are free. Gave Sam four DNS records (A @ to 51.140.146.131, CNAME www, TXT asuid and asuid.www with the subscription's verification code). His first set was proxied (resolved to 188.114.96.0 and 188.114.97.0); after he switched them to DNS only, both pointed at Azure.
+- Recorded his approval in FOUNDER-QUEUE.md (F-014), then: added `compicasa.com` and `www.compicasa.com` to the web app; made both managed certificates (expiry 2027-05-29) and bound them (SNI); `https://compicasa.com/healthz/ready` answered 200 with a valid certificate. Added `https://compicasa.com/signin-oidc` to the sign-in app's return addresses and moved its sign-out address there (Graph, tenant c89b050e…).
+- Code: `Program.cs` redirects any `www.` host to the bare host (308, path and query kept), with a test in `ApiTests.cs`; the crawler's string names `https://compicasa.com/bot` (`Homes.cs`); `deploy.ps1 -Infra` adds the domains and certificates if missing; `external-id.ps1` lists the new address. 131 .NET tests pass. Browser test not run: no front-end change.
+- Records: D-063; B-024 and B-094 notes; B-105 proposed; strategy checklist item 11; STATE.md.
+
+**Decided:** D-063 compicasa.com is the site's address.
+**Approvals used:** F-014, Sam 2026-11-29 in Claude Code: "done, connect the domain" (domains, certificates, redirect, sign-in address, crawler string, and the push and deploy they need, that day).
+**Learned:** `az webapp config ssl create` fails parsing Azure's reply but still makes the certificate. Cloudflare's proxy must stay off for these records, or Azure can't check or renew the certificate. Not checked: whether Cloudflare's registrar sells .es.
+**Open or blocked:** the push and production deploy: the commit and push were blocked by Claude Code's auto-mode check, so the commit was made on its own and the push waits for Sam to allow it. Until then `www` serves the site without redirecting, and the crawler still names the old address. Trademark searches and compicasa.es (F-014).
+**Saved and checked:** `git diff --stat` and `git status` before the commit: ten files changed as intended, only line-level changes. The commit is confirmed in the closing report.
+**Next session should start with:** 1. If not done: push `main`, check the test slot run, run the production deploy and check that `https://www.compicasa.com` redirects. 2. Sign in once on `https://compicasa.com` to check the return address. 3. F-054 and F-055 still open; B-075 bring your own co-buyers.
+
 ## 2026-11-28 · Session 39 (deploy): moderation, deletion and terms live
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; the Builder for the deploy
 **Mode:** Build (D-023), within D-027 · **Copy used:** canonical repository (D-022), `main`

@@ -291,6 +291,17 @@ public class ApiTests : IClassFixture<AppFactory>
         Assert.Contains("noindex", r.Headers.GetValues("X-Robots-Tag").Single());
         Assert.Contains("frame-ancestors 'none'", r.Headers.GetValues("Content-Security-Policy").Single());
     }
+
+    [Fact]
+    public async Task Www_redirects_to_the_bare_domain()
+    {
+        var c = _app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri("https://www.compicasa.com") });
+        var r = await c.PostAsync("/api/x?a=1", null);
+        Assert.Equal(System.Net.HttpStatusCode.PermanentRedirect, r.StatusCode);
+        Assert.Equal("https://compicasa.com/api/x?a=1", r.Headers.Location!.ToString());
+        var plain = await _app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false }).GetAsync("/healthz");
+        Assert.Equal(System.Net.HttpStatusCode.OK, plain.StatusCode);
+    }
 }
 
 public class DemoRefreshTests

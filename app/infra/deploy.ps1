@@ -71,6 +71,27 @@ if ($Infra) {
   $web = $out.webAppName.value; $sqlServer = $out.sqlServer.value; $db = $out.database.value; $testDb = $out.testDatabase.value
   Write-Host "Web app: $web  SQL: $sqlServer/$db  Test slot: $($out.testUrl.value) on $testDb"
 
+  # The site's own domains (F-014), each with a free managed certificate that Azure renews. Done here, not in Bicep:
+  # Bicep can't bind a managed certificate without first unbinding it on every run. Needs Cloudflare's records
+  # (DNS only, not proxied): A @ -> the app's IP, CNAME www -> <web app>.azurewebsites.net, TXT asuid and asuid.www
+  # -> the web app's customDomainVerificationId. Skipped for another web app name.
+  if ($WebApp -eq 'compicasa') {
+    $bound = @(az webapp config hostname list -g $rg --webapp-name $web --subscription $Subscription --query "[?sslState=='SniEnabled'].name" -o tsv)
+    foreach ($hostName in @('compicasa.com', 'www.compicasa.com')) {
+      if ($bound -contains $hostName) { continue }
+      Invoke-Az webapp config hostname add -g $rg --webapp-name $web --hostname $hostName --subscription $Subscription -o none
+      az webapp config ssl create -g $rg -n $web --hostname $hostName --subscription $Subscription -o none 2>$null  # its reply fails to parse; the certificate is still made
+      $thumb = ''
+      for ($i = 0; $i -lt 40 -and -not $thumb; $i++) {
+        $thumb = az webapp config ssl list -g $rg --subscription $Subscription --query "[?canonicalName=='$hostName'].thumbprint | [0]" -o tsv 2>$null
+        if (-not $thumb) { Start-Sleep -Seconds 15 }
+      }
+      if (-not $thumb) { throw "no certificate for $hostName yet: run -Infra again in a few minutes" }
+      Invoke-Az webapp config ssl bind -g $rg -n $web --certificate-thumbprint $thumb --ssl-type SNI --hostname $hostName --subscription $Subscription -o none
+      Write-Host "Domain ready: https://$hostName"
+    }
+  }
+
   # Give the web app's managed identity its own database user (read, write, create its tables). Needs a
   # temporary firewall opening for this machine, removed straight after.
   $ip = (Invoke-RestMethod 'https://api.ipify.org').Trim()

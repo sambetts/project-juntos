@@ -87,6 +87,19 @@ var app = builder.Build();
 app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment()) app.UseHsts();
 
+// One address for the site (F-014): www.compicasa.com goes to compicasa.com, keeping the path, query and method.
+app.Use(async (ctx, next) =>
+{
+    var host = ctx.Request.Host;
+    if (host.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
+    {
+        var target = host.Port is int port ? new HostString(host.Host[4..], port) : new HostString(host.Host[4..]);
+        ctx.Response.Redirect($"https://{target}{ctx.Request.PathBase}{ctx.Request.Path}{ctx.Request.QueryString}", permanent: true, preserveMethod: true);
+        return;
+    }
+    await next();
+});
+
 // Advert photos are shown straight from the agencies' own servers (D-051), so the browser may load images from those hosts.
 var photoSrc = string.Join(' ', HomeSources.PhotoHosts.Select(host => "https://" + host));
 app.Use(async (ctx, next) =>

@@ -68,8 +68,9 @@ $host_ = Invoke-Az webapp show -g $AppGroup -n $WebApp --subscription $Subscript
 $site = "https://$host_"
 $web = @{
   # The test slot (D-060) signs in through the same app registration.
-  redirectUris = @("$site/signin-oidc", "https://$WebApp-test.azurewebsites.net/signin-oidc", 'https://localhost:7005/signin-oidc')
-  logoutUrl = "$site/signout-callback-oidc"
+  # compicasa.com is the site's own domain (F-014); the azurewebsites.net address still works.
+  redirectUris = @('https://compicasa.com/signin-oidc', "$site/signin-oidc", "https://$WebApp-test.azurewebsites.net/signin-oidc", 'https://localhost:7005/signin-oidc')
+  logoutUrl = 'https://compicasa.com/signout-callback-oidc'
   implicitGrantSettings = @{ enableIdTokenIssuance = $true; enableAccessTokenIssuance = $false }
 }
 # Microsoft Graph's delegated scopes openid, profile and email: enough for an ID token with the email and name.
