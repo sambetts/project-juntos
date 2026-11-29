@@ -4,6 +4,17 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-057 · Put your account back in the live site's admin setting · by 2026-11-29
+**Why:** `Admin__AccountIds` on production is empty (checked 2026-11-29), probably lost when the web app was renamed (D-057). So `#reports`, `#inbox` and the funnel won't open for you, and the first alert email (a test contact message) went to 0 admins.
+**Ask:** say "set me as admin": the AI looks up your account id by your sign-in email in the live database and sets the setting (as approved once before, F-038).
+**If no answer:** reports and contact messages pile up unseen.
+
+### F-058 · Opt-in emails to members (B-037) · by 2026-12-01
+**Why:** every notice is in-app only, so with few people nobody hears that someone compatible joined, and invitations expire unseen after 14 days (pre-launch review M2, `research/2026-11-29-prelaunch-review.md`). Sending works since D-064.
+**Options:** A, opt-in emails: someone compatible joined (at most weekly), liked you or a match, an invitation and a reminder at day 10, a daily digest of unread messages; each with an unsubscribe link and a privacy-notice line. B, no member email before launch.
+**Recommendation:** A, built before launch.
+**If no answer:** B; the review counts it as the top risk for the first 20 people.
+
 ### F-056 · Put Session 39's moderation, deletion and new terms live (D-062) · by 2026-11-30 · CLOSED 2026-11-28: Sam in Claude Code: "Push/deploy all". Covers pushing `main` (test slot) and the production run for commit 8e3bbfd and its records, that day only
 **Why:** the work is committed locally but not pushed. Your 2026-11-28 approval (F-053) covered only that earlier push. It includes a database migration (six new columns, one new table; nothing removed).
 **Ask:** say "push and deploy". I then push `main` (which deploys the test slot), check it there, then run the production deploy and check it live.
