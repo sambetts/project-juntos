@@ -306,6 +306,7 @@ Then, after his sign-up still failed: "Fix production" (Sam, 2026-11-22, in GitH
 **If no answer:** Compicasa stays a provisional working name; nothing is bought or published.
 **Update (Sam, 2026-11-29, in Claude Code):** "compicasa.com domain bought on cloudflare. What next?" Checked by the Chief of Staff that day: the domain's name servers are Cloudflare's (Verified, `nslookup -type=NS`), it has no mail records yet, and the web app's plan (PremiumV2) supports free managed certificates. Still open: whether the trademark searches were run, and compicasa.es. Not yet an approval to attach the domain to the site or send email from it.
 **ANSWER (Sam, 2026-11-29, in Claude Code):** "done, connect the domain". In reply to being asked to switch the two records to DNS only and then say "connect the domain" for the step described: add `compicasa.com` and `www.compicasa.com` to the production web app with free managed certificates, redirect `www` to `compicasa.com`, add the new address to the sign-in app's return addresses, and update the crawler's identifying string; invite code and `noindex` stay. Read as approval for those changes, including the push and production deploy they need, that day only. Not an approval for email, compicasa.es or anything else. The trademark searches are still open.
+**ANSWER (Sam, 2026-11-29, in Claude Code):** "Push whenever you want." Approval for the agent to push `main` (Session 40's commits: domain, email alerts) and run the production deploy, that day.
 
 ## Closed
 
