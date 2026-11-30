@@ -4,7 +4,7 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
-### F-060 · Put the joint-mortgage warning live (B-110, D-065) · by 2026-12-07
+### F-060 · Put the joint-mortgage warning live (B-110, D-065) · by 2026-12-07 · CLOSED 2026-11-30: Sam in Claude Code: "push and deploy". Covers pushing `main` (test slot) and the production run for commits c58857b, 47534b2 and their records, that day
 **Why:** the line «Con una hipoteca conjunta, el banco normalmente puede reclamar el préstamo entero a cada uno de vosotros…» (and its English version) is built and committed: in the guide, and at the top of the next steps a group sees once it agrees on a home. Text only; no database change.
 **Ask:** say "push and deploy": I push `main` (deploys the test slot), check it there, then run the production deploy and check it live.
 **Recommendation:** go ahead, together with anything else waiting.
