@@ -90,6 +90,7 @@ async function voteCheck(tag) {
   const agreed = await js(`!!document.querySelector('.cand.agreed')`);
   if (agreed) {
     ok(await js(`!!document.querySelector('.cand table.costs') && document.querySelectorAll('.cand .qs li').length===9`), tag + ': agreed: cost per person and lawyer questions');
+    ok(await js(`/(hipoteca conjunta|joint mortgage)/.test((document.querySelector('.cand .packs .joint')||{}).textContent||'')`), tag + ': agreed: joint-mortgage warning (B-110)');
     ok(await js(`(()=>{const d=document.querySelector('.cand pre.draft');const real=/Ver el anuncio/.test(document.querySelector('.cand').innerText);return real?!d&&/aún no están activados/.test(document.querySelector('.cand').innerText):!!d&&/^mailto:/.test(document.querySelector('.cand a[href^="mailto:"]').href);})()`), tag + ': an email draft for made-up homes only');
   } else {
     // A made-up member said maybe or no: their vote shows, with its reason, once everyone has voted.

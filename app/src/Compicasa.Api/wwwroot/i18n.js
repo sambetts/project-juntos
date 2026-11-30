@@ -566,7 +566,8 @@ Object.assign(STR.en,{
       'On a home under "Homes", "Add to shortlist" puts it on your group’s "Shortlist" for everyone to vote on.',
       'Each home goes through three rounds: view it, make an offer, go ahead. A round passes when everyone in the group says yes. Votes on a round stay hidden until everyone has voted.',
       'If the price changes, or someone new joins, everyone votes again.',
-      'When you all agree, you get a cost estimate for each of you, questions for your lawyer and notary, and a draft email to the agency for one of you to send.']},
+      'When you all agree, you get a cost estimate for each of you, questions for your lawyer and notary, and a draft email to the agency for one of you to send.',
+      'With a joint mortgage, the bank can usually claim the whole loan from each of you, not just your share, and someone who stops paying still owns their share. Agree in writing what happens if one of you can’t pay, and ask a lawyer before you sign.']},
     {h:'Not here yet',items:[
       'Emails: notifications only show inside the app for now. Drafts to agencies are only for made-up homes.',
       "Scores and home briefs are a starting point for a conversation, not legal, tax or financial advice."]}]
@@ -604,7 +605,8 @@ Object.assign(STR.es,{
       'En una vivienda de «Viviendas», «Añadir a candidatas» la pone en las «Candidatas» del grupo para que todos la votéis.',
       'Cada vivienda pasa tres rondas: verla, hacer una oferta y seguir adelante. Una ronda se supera cuando todo el grupo dice que sí. Los votos de una ronda no se ven hasta que todos han votado.',
       'Si cambia el precio o entra alguien nuevo, se vuelve a votar.',
-      'Cuando estéis de acuerdo, tendréis una estimación de costes para cada uno, preguntas para vuestro abogado y notario y un borrador de correo a la agencia para que lo envíe uno de vosotros.']},
+      'Cuando estéis de acuerdo, tendréis una estimación de costes para cada uno, preguntas para vuestro abogado y notario y un borrador de correo a la agencia para que lo envíe uno de vosotros.',
+      'Con una hipoteca conjunta, el banco normalmente puede reclamar el préstamo entero a cada uno de vosotros, no solo vuestra parte, y quien deja de pagar sigue siendo dueño de la suya. Dejad por escrito qué pasa si alguien no puede pagar y consultad a un abogado antes de firmar.']},
     {h:'Lo que aún no hay',items:[
       'Correos: por ahora, los avisos solo se ven dentro de la aplicación. Los borradores para agencias solo están disponibles con viviendas inventadas.',
       'Las puntuaciones y la ficha de la casa son un punto de partida para hablar, no asesoramiento legal, fiscal ni financiero.']}]
@@ -928,6 +930,7 @@ Object.assign(STR.en,{
   pkLead:'You all said yes. Here’s help with what comes next: an estimate, questions for your lawyer and a note to the agency.',
   pkCostH:'What it might cost each of you',pkSplit:'Split',pkEqual:'Equal shares',pkRooms:'By rooms',
   pkWho:'Who',pkShare:'Share',pkPrice:'Of the price',pkUpfront:'Savings',pkLoan:'Mortgage',pkTotal:'Total',
+  pkJoint:'With a joint mortgage, the bank can usually claim the whole loan from each of you, not just your share, and someone who stops paying still owns their share. Agree in writing what happens if one of you can’t pay, and ask a lawyer before you sign.',
   pkCostNote:(r,reg)=>'Savings means the deposit plus tax and fees. An estimate, not advice: it assumes a 20% deposit (banks usually lend up to 80%), purchase tax (ITP) of '+r+'%, '+(reg?'the general rate for a resale home at this price in '+reg+' (some regions charge more for dearer homes, and some buyers pay less, such as large families or young buyers of a main home)':'the highest general rate in Spain for a home at this price, as we couldn’t tell which region this home is in')+', and about 1.5% for the notary, land registry, paperwork and valuation. A new-build home pays VAT instead (IGIC in the Canary Islands). Ask a gestoría and your bank for real figures.',
   pkQH:'Questions for your lawyer and notary',
   pkQLead:'Not answers: the things to settle, in writing, before you sign anything. A lawyer can turn them into your co-ownership agreement.',
@@ -988,6 +991,7 @@ Object.assign(STR.es,{
   pkLead:'Todos habéis dicho que sí. Os ayudamos con lo que viene: una estimación, preguntas para vuestro abogado y una nota para la agencia.',
   pkCostH:'Lo que podría costar a cada uno',pkSplit:'Reparto',pkEqual:'A partes iguales',pkRooms:'Según las habitaciones',
   pkWho:'Quién',pkShare:'Parte',pkPrice:'Del precio',pkUpfront:'Ahorros',pkLoan:'Hipoteca',pkTotal:'Total',
+  pkJoint:'Con una hipoteca conjunta, el banco normalmente puede reclamar el préstamo entero a cada uno de vosotros, no solo vuestra parte, y quien deja de pagar sigue siendo dueño de la suya. Dejad por escrito qué pasa si alguien no puede pagar y consultad a un abogado antes de firmar.',
   pkCostNote:(r,reg)=>'«Ahorros» es la entrada más impuestos y gastos. Es una estimación, no un consejo: supone una entrada del 20 % (los bancos suelen financiar hasta el 80 %), un ITP del '+r+' %, '+(reg?'el tipo general para una vivienda usada de este precio en '+reg+' (algunas comunidades cobran más por las viviendas más caras, y algunos compradores pagan menos, como las familias numerosas o los jóvenes que compran su vivienda habitual)':'el tipo general más alto de España para una vivienda de este precio, porque no sabemos en qué comunidad está esta vivienda')+', y en torno a un 1,5 % de notaría, registro, gestoría y tasación. Una vivienda nueva paga IVA en su lugar (IGIC en Canarias). Pide las cifras reales a una gestoría y a tu banco.',
   pkQH:'Preguntas para vuestro abogado y notario',
   pkQLead:'No son respuestas: es lo que conviene dejar por escrito antes de firmar nada. Un abogado puede convertirlo en vuestro pacto de copropiedad.',

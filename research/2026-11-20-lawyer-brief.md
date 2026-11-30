@@ -90,6 +90,14 @@ We're exploring a service, for Spain only, that helps people who can't afford a 
 8. **Before signing *arras*:** which checks (title, charges, permitted use, community rules, financing), and which protections if one buyer drops out?
 9. **The agreement:** the minimum content of a co-ownership agreement; a template you'd stand behind; a fixed fee per group.
 10. **Other regions:** what changes under Catalan civil law (Book Five of the Civil Code of Catalonia) before we expand there?
+11. **When a co-owner stops paying** *(added 2026-11-30, B-111, D-065; background in `research/2026-11-30-joint-mortgage-risk.md`)*. With a joint and several mortgage (arts. 1137, 1144 CC), the others must cover the whole instalment while the defaulter keeps their share (art. 399).
+    - Can a co-ownership agreement validly provide that, after a set number of missed payments, the others may buy the defaulter's share at a pre-agreed price or discount, or force a sale? Is a discount enforceable, or is it an abusive penalty?
+    - Can that clause be registered, and does it bind someone who later buys the share, the defaulter's heirs, or creditors who seize it?
+    - Recovering what the others paid (art. 1145): how long does it take in practice, and can the claim be secured on the defaulter's share in advance?
+    - Do mortgage instalments count as conservation costs under art. 395, so that a co-owner can only escape them by giving up their share?
+    - Will lenders offer *mancomunada* liability, or a mortgage on one owner's share alone (art. 399), to unrelated buyers? If they do, what are the drawbacks?
+    - Holding the home through an S.L. whose bylaws make the monthly payment an accessory obligation (LSC art. 86), with expulsion for wilful default (art. 350): does it work for a home people live in, and what does it cost in tax compared with shares plus an agreement?
+    - What may we say to users about this without giving advice? Our draft line: «Con una hipoteca conjunta, el banco normalmente puede reclamar el préstamo entero a cada uno de vosotros…»
 
 ## 4A. Part C: groups that buy to rent out *(added 2026-11-23, B-063)*
 _Legal & Compliance (AI). Questions for the lawyer, not advice; we show users none of this as a conclusion. The service now lets people say whether they want a home to live in or one to rent out, and matches them only with people who want the same (`product/2026-11-23-live-or-let.md`). Part A and Part B assumed the owners live in the home; these questions are about a group of unrelated co-owners who buy a home only to let it. The sources below are from earlier knowledge and were **not re-checked this session** (Reported), so please correct anything out of date._
@@ -177,7 +185,7 @@ Le pediría dos cosas:
    - Responsabilidad y medidas de seguridad al presentar a personas que no se conocen.
    - Un compromiso de grupo sin dinero (una carta de intenciones no vinculante) y qué exigiría una señal reembolsable.
    - Publicidad y LSSI en la captación de participantes.
-2. **Un presupuesto cerrado** (de momento, solo el presupuesto) para un segundo encargo: estructura de la copropiedad (proindiviso con pacto, o sociedad), salidas, fiscalidad e hipotecas.
+2. **Un presupuesto cerrado** (de momento, solo el presupuesto) para un segundo encargo: estructura de la copropiedad (proindiviso con pacto, o sociedad), salidas, impagos entre copropietarios, fiscalidad e hipotecas.
 
 Adjunto un resumen en inglés con las preguntas detalladas; si lo prefiere, le envío una versión en español. ¿Podría indicarme sus honorarios (IVA incluido), el plazo y si trabaja con hoja de encargo? Si algún punto corresponde a otro especialista, le agradecería una recomendación.
 

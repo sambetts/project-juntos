@@ -1378,7 +1378,7 @@ ${h.rooms&&h.rooms.length?`<div class="seg2" role="group" aria-label="${esc(t('p
   const key='q'+x.id;COPY[key]=t('pkQH')+'\n\n'+qs.map((q,i)=>(i+1)+'. '+q).join('\n');
   const questions=`<section class="pack"><h4>${esc(t('pkQH'))}</h4><p class="hint">${esc(t('pkQLead'))}</p><ol class="qs">${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
 <div class="row"><button type="button" class="btn small" data-action="sl-copy" data-id="${key}">${esc(t('pkCopy'))}</button><a class="btn small ghost" href="${groupHash(h,'brief')}">${esc(t('pkBrief'))}</a></div></section>`;
-  return `<div class="packs"><p class="nextstep"><span>${esc(t('pkLead'))}</span></p>${cost}${questions}${emailCard(sl,x,'offer')}</div>`;
+  return `<div class="packs"><p class="nextstep"><span>${esc(t('pkLead'))}</span></p><p class="hint joint">${esc(t('pkJoint'))}</p>${cost}${questions}${emailCard(sl,x,'offer')}</div>`;
 }
 function lawyerQuestions(h,ids,shares){
   const split=shares?listAnd(shares.map(s=>dn(s.id)+' '+num(Math.round(s.share*100))+' %')):'';

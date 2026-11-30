@@ -19,6 +19,13 @@ Newest first. Add an entry at the end of every session (`templates/session-hando
 **Open or blocked:** B-009's broker check needs Sam's approval before contacting anyone. F-057, F-058, F-054, F-055 still open.
 **Saved and checked:** `git status` and `git diff` compared with what was written: STATE.md, RISKS.md, BACKLOG.md, FOUNDER-QUEUE.md and the new note; no other files touched. LOG.md saved last; its check and the commit are confirmed in the closing report.
 **Next session should start with:** 1. F-059 if answered; then B-110 and B-111. 2. Otherwise Session 40's list: F-057 (admin setting), B-106 (sign-up setting), B-107 (monitoring and the empty crawl).
+**Continued (same day): option A.** Sam asked for the recommendation in English and Spanish (for his friend), then said "Let's do A now". Recorded as D-065 and F-059 closed; B-112 (buying without joint debt) added as later.
+- B-110: `pkJoint` and a new guide item in `i18n.js` (both languages; checked it reaches the real-people guide too), shown under the lead of the agreed-home pack (`agreedPack`, `app.js`); service worker `session41`; a check in `tests/e2e/e2e.mjs`. 132 .NET tests pass; browser test 127 of 127 against a local run on a fresh SQLite file in the scratchpad (the repository's `compicasa.db` is out of date: "no such column SuspendFacts"; left as is). Running `dotnet run` hit "Access is denied" on the app's .exe; `dotnet bin/Debug/net10.0/Compicasa.Api.dll` works.
+- B-111: question 11 (when a co-owner stops paying) in Part B of `research/2026-11-20-lawyer-brief.md`, and "impagos entre copropietarios" in the Spanish cover note.
+- F-060 added: push and deploy the warning.
+**Approvals used:** F-059, Sam 2026-11-30 in Claude Code: "Let's do A now" (B-110 and B-111; no broker contact, no deploy).
+**Saved and checked (continuation):** `git status` and `git diff --stat` compared with what was written; commit confirmed in the closing report.
+**Next session should start with:** F-060 if answered (push, test slot, production run, check the line live in both languages); then Session 40's list: F-057, B-106, B-107.
 
 ## 2026-11-29 · Session 40: compicasa.com connected
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; the Builder for Azure, sign-in and code; the CEO for D-063
