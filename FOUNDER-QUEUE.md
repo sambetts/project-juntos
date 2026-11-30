@@ -4,6 +4,12 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-059 · A friend's point on joint mortgages: change scope or not? · by 2026-12-07
+**Why:** your friend is right. Banks make co-buyers jointly liable for the whole loan, and someone who stops paying keeps their share; the others can claim it back, but only through the courts (`research/2026-11-30-joint-mortgage-risk.md`). Your alternative, many owners each buying a share with a personal loan to rent out, avoids the joint debt but costs about 3 times as much a month (€774 against €253 on €60,000) and would make us an investment platform needing CNMV authorisation (Ley 22/2014), outside the mission.
+**Options:** A, keep the scope; build the safety net (B-110 plain wording, B-111 lawyer questions on default clauses); B, also test groups paying cash or personal loans for cheap homes; C, pivot to fractional investment.
+**Recommendation:** A now, B as an option inside the brief later; not C.
+**If no answer:** A; nothing user-facing changes until you approve the wording.
+
 ### F-057 · Put your account back in the live site's admin setting · by 2026-11-29
 **Why:** `Admin__AccountIds` on production is empty (checked 2026-11-29), probably lost when the web app was renamed (D-057). So `#reports`, `#inbox` and the funnel won't open for you, and the first alert email (a test contact message) went to 0 admins.
 **Ask:** say "set me as admin": the AI looks up your account id by your sign-in email in the live database and sets the setting (as approved once before, F-038).

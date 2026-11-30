@@ -2,6 +2,24 @@
 
 Newest first. Add an entry at the end of every session (`templates/session-handoff.md`). Don't edit old entries; correct them in a new one.
 
+## 2026-11-30 · Session 41: joint mortgages between strangers
+**Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; Research with Legal & Compliance and Finance for the note
+**Mode:** Build (D-023) · **Copy used:** canonical repository (D-022), `main`
+**Started from:** STATE.md "Last updated 2026-11-29 after Session 40". No new ANSWER in FOUNDER-QUEUE.md. Sam: a friend says a joint mortgage leaves each co-buyer liable for all of it while a defaulter keeps their share; confirm it, and look at other ways to pay, including many owners each buying a share with a personal loan.
+**Goals:** 1. Research the joint-mortgage risk and alternatives (B-009 desk part). 2. Update risks, backlog and founder queue from it.
+**Needs Sam:** F-059 (keep the scope or change it; recommendation: keep it and build the safety net).
+**Did**
+- `research/2026-11-30-joint-mortgage-risk.md`: Civil Code arts. 395, 399, 400, 1137, 1138, 1144, 1145, 1964 Verified from the BOE consolidated PDF (the HTML page was too large to fetch, so the PDF was converted locally); early-termination thresholds and co-borrower release Verified on Banco de España pages; LSC arts. 86, 350 and Ley 22/2014 arts. 4, 42, 45 Verified on the BOE; LEC 579 and the EU crowdfunding regulation Reported only (fetches failed). Payments calculated in Python: €60,000 costs €253 a month as a 30-year mortgage at 3% (Assumption) against €774 as an 8-year personal loan at 5.49% TIN (ING, Reported).
+- Records: R-030 added (a co-buyer stops paying); R-002 points to the note; B-009 now doing (desk part done, broker check left); B-110 (plain wording on joint mortgages) and B-111 (lawyer questions on default clauses) proposed; F-059 added; STATE.md updated.
+- The friend's name is left out of the repository (R-020); the files say "a friend of Sam's".
+
+**Decided:** nothing; the scope is Sam's (F-059).
+**Approvals used:** none.
+**Learned:** solidarity isn't the legal default (arts. 1137–1138) but is the banking norm; the bank can't call in the loan until 12 missed payments or 3% of capital in the first half of the term (7% or 15 in the second), so there's about a year to react. An S.L. can expel a partner who wilfully stops paying agreed contributions (LSC art. 350). Pooling investors into rental homes can be a closed-ended collective investment needing a CNMV-authorised manager. Not confirmed: whether any lender offers mancomunada or single-share mortgages to unrelated buyers; LEC 579.2's exact text; the crowdfunding regulation's ceiling.
+**Open or blocked:** B-009's broker check needs Sam's approval before contacting anyone. F-057, F-058, F-054, F-055 still open.
+**Saved and checked:** `git status` and `git diff` compared with what was written: STATE.md, RISKS.md, BACKLOG.md, FOUNDER-QUEUE.md and the new note; no other files touched. LOG.md saved last; its check and the commit are confirmed in the closing report.
+**Next session should start with:** 1. F-059 if answered; then B-110 and B-111. 2. Otherwise Session 40's list: F-057 (admin setting), B-106 (sign-up setting), B-107 (monitoring and the empty crawl).
+
 ## 2026-11-29 · Session 40: compicasa.com connected
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; the Builder for Azure, sign-in and code; the CEO for D-063
 **Mode:** Build (D-023), within D-027 · **Copy used:** canonical repository (D-022), `main`
