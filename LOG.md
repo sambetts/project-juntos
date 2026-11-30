@@ -25,7 +25,9 @@ Newest first. Add an entry at the end of every session (`templates/session-hando
 - F-060 added: push and deploy the warning.
 **Approvals used:** F-059, Sam 2026-11-30 in Claude Code: "Let's do A now" (B-110 and B-111; no broker contact, no deploy).
 **Saved and checked (continuation):** `git status` and `git diff --stat` compared with what was written; commit confirmed in the closing report.
-**Next session should start with:** F-060 if answered (push, test slot, production run, check the line live in both languages); then Session 40's list: F-057, B-106, B-107.
+**Continued: deploy.** Sam: "push and deploy" (recorded under F-060, commit 3438929). Pushed `main`; test slot run 46371541402 succeeded (ready 200; app.js, i18n.js and sw.js identical to the repository). Production run 46371903622 succeeded: `compicasa.com/healthz/ready` 200, service worker session41, the three files identical, `/api/config` unchanged (demo:false, terms 2026-11-28-draft); headless Edge showed the guide's new line in English and, with `--accept-lang=es-ES`, in Spanish.
+**Approvals used:** F-060, Sam 2026-11-30 in Claude Code: "push and deploy".
+**Next session should start with:** Session 40's list: F-057 (admin setting), B-106 (sign-up setting), B-107 (monitoring and the empty crawl); B-009's broker check if Sam approves contact.
 
 ## 2026-11-29 · Session 40: compicasa.com connected
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; the Builder for Azure, sign-in and code; the CEO for D-063
