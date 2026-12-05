@@ -3,6 +3,8 @@
 _2026-12-05, Session 42 (Research, with Finance and Legal & Compliance). Prompted by Sam: "The problem of people being co-liable for a mortgage is too great a risk for living with someone you don't know. On the other hand, sharing a mortgage to rent out is a lot less risky… It's to buy a house to rent, or find a house to rent with others." Desk research only; nobody contacted. Not legal or financial advice. Builds on `research/2026-11-30-joint-mortgage-risk.md` (Session 41)._
 
 ## Summary
+_Revised the same day after Sam's points (rent-default insurance, high rental demand, letting subcontracted, and investors choose existing homes themselves): see "Revised critique" at the end, which replaces the critique and recommendation below where they differ._
+
 - **The joint mortgage doesn't go away; it's covered by the rent in a normal month, and by the co-owners whenever the rent stops.** At 70% loan-to-value and about 3.5%, a €200,000 flat in a provincial city roughly breaks even; in Madrid it loses money every month (calculated below). One empty spell, or a tenant who stops paying (about 15 months to get the home back, Reported), and every co-owner is paying the mortgage again, jointly and severally. Buying to let swaps the flatmate risk for a tenant risk. It's lower, but not "a lot" lower. (Calculated; inputs labelled)
 - **The audience changes from people who can't afford a home to people with savings.** Banks lend about 60–70% for a home that won't be the buyer's own, so each of four co-owners needs about €20,000–€35,000 in cash and an income that passes the bank's test with their own rent or mortgage counted (Reported). That's a small investor, not the person in our mission. The mission statement would have to change (Sam's call).
 - **We'd be competing with passive investments that carry no personal debt.** Urbanitae takes €500, and habitacion.com, Vivla and Casum already sell co-ownership or rental investment in Spain (Reported). Our pitch would be "take on a 25-year joint mortgage with a stranger for about 1% a year in cash, plus any rise in the home's value". That's a hard sell unless the group gets something the platforms can't give: control, leverage and a home they choose.
@@ -45,6 +47,8 @@ Inputs (all Assumptions unless noted): 10% buying costs (ITP plus notary and reg
 The return comes from paying off the loan (about €3,600 of principal in the first year on the first case, shared) and any rise in the home's value, not from the rent. If the rent stops for 15 months (finding 7), the group pays about €12,000–€21,000 between them (mortgage plus fixed costs), or €3,000–€5,400 each.
 
 ## Critique of the refocus (CEO, Finance, Legal & Compliance)
+_First version; superseded where it differs by "Revised critique" below._
+
 1. **"A lot less risky" isn't quite right.** Living with strangers is gone; the joint mortgage isn't. Margins are thin, so the risk that the rent stops, plus the chance that a co-owner stops paying (R-030), is shared by people who don't know each other. What protects them is the same as before: a cash reserve, insurance against non-payment, and the default and buy-out clauses (B-111).
 2. **The mission and the audience both change.** Today's mission is "people who can't afford a home alone". Buy-to-let suits people with €20,000–€35,000 of savings who want to invest. That isn't wrong, but it's a different customer, with different fears, different marketing and different rivals. Expect fewer people, with more money and less patience.
 3. **The core idea gets weaker.** Our strength is matching on how people live. For co-investors that hardly matters; what matters is money, time horizon and trust. Matching on money is exactly what our rules forbid for real people until a lawyer has looked at it (D-009). Between investors, as opposed to people looking for a home, the anti-discrimination worry may be smaller, but that's an Assumption for the lawyer.
@@ -56,6 +60,41 @@ The return comes from paying off the loan (about €3,600 of principal in the fi
 
 ## What I'd do (recommendation)
 Don't pivot completely yet. The app already lets people choose "to live in" or "to rent out", and the two never match each other (D-047). Make renting out the lead story and keep living together as a secondary option. Add what co-investors need to the group's brief: how long to hold, the rent strategy, who manages, a reserve fund and the exit. Ask the lawyer about the investment-platform line, how a share counts towards "owner of two or fewer homes", and matching on money between investors. Then let the first real users show which purpose they pick. A full pivot to investors, or to renting together as tenants, can follow on that evidence. It's Sam's decision (F-061).
+
+## Revised critique (2026-12-05, after Sam's points)
+Sam: "Rent it a crowded market, there's a lot of demand in cities especially. And you can have insurance for people stopping paying. We can also look at automating the letting ourselves (subcontract to another company for now). We aren't picking houses for people, just matching existing houses to people looking to invest. They can pick what they want."
+
+**New findings**
+
+| # | Finding | Label | Source |
+|---|---|---|---|
+| 19 | Each rental advert on idealista drew 42 contacts on average in Q2 2026 (up 18% in a year); Madrid 48, Barcelona 95; the lowest, Cáceres, 11 | Reported | [idealista](https://www.idealista.com/news/node/907262) |
+| 20 | Rent-default insurance: OCU's September 2026 comparison found 12-month policies of €306–€581 a year on €950 a month (2.7%–5% of annual rent); 24 months costs little more (€306 to €388 at one insurer); other sources say 3–8%. Insurers vet the tenant, and an excess (often the first month) lowers the price | Reported | [OCU](https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/segurosimpagorentasfyc080926), [idealista](https://www.idealista.com/news/node/807828), [Roams](https://roams.es/seguros/seguro-arrendamiento/precio) |
+| 21 | Letting management: Housfy charges from 5% plus VAT (guaranteed rent collection) or 6.5% plus VAT (full management, repairs handled), plus a month's rent plus VAT to find a tenant; others quote 5–10% | Reported (company's own blog) | [Housfy](https://housfy.com/blog/?p=13979) |
+| 22 | One source says that from 2026-10-01 a landlord can't make a tenant take out the insurance; so the landlord pays it, as modelled below | Reported, single source, not checked in the BOE | [Selectra](https://selectra.es/seguros/noticias/alquiler-seguro-impago-2026-casero-exigir) |
+
+**Cash flow with insurance and a letting agent** (Python, 2026-12-05; Assumptions unless sourced: management 6.5% plus VAT, insurance 4% of rent, a month's rent plus VAT to find a tenant every 3 years, 2% of rent empty, community fees, IBI and home insurance 0.75% of the price a year, repairs 0.5%; 70% loan at 3.5% over 25 years; 10% buying costs; four owners)
+
+| Case | Costs, share of rent | Cash a month, each | Cash return | Plus loan paid off | Plus 2% a year price rise |
+|---|---|---|---|---|---|
+| €200,000, provincial city, 6.5% gross | 36% | −€3 | −0.2% | +4.3% | +9.3% |
+| €250,000, Madrid's outer belt, 5.5% gross | 40% | −€47 | −2.3% | +2.2% | +7.2% |
+| €350,000, Madrid city, 4.7% gross | 44% | −€114 | −3.9% | +0.5% | +5.5% |
+
+Returns are a year's figure on each owner's cash in; income tax is left out (a first let below the reference index is 100% reduced, finding 12).
+
+**Where each critique stands now**
+1. **Empty months: mostly answered.** With 42 contacts per advert, empty spells in cities should be short. The risk returns in low-demand towns and if the rent is set above the market.
+2. **A tenant who stops paying: answered at a known cost** of about 3–5% of the rent. The cover is capped at 12 or 24 months, has an excess, and depends on the insurer accepting the tenant. Bake it into every group's numbers by default.
+3. **Running the letting: answered** by a subcontracted agent at about 6.5% plus VAT, plus a month's rent per new tenant. It could later be a referral income (intermediary rules, R-003, first).
+4. **Looking like an investment platform: much smaller.** People choose existing adverts themselves, buy and own directly, and no money passes through us. So we're far from collective investment (Assumption until the lawyer confirms). Keep showing yields as estimates with their inputs, never as recommendations or promised returns.
+5. **Still stands: a co-owner who stops paying is now the main risk** (R-030). Rent insurance covers the tenant, not a co-owner. The answer is a reserve fund held in the group's own account, the default and buy-out clauses (B-111), and life and disability cover on the mortgage.
+6. **Still stands: the cash yield is about zero once it's insured and managed,** and negative in Madrid. The return is paying off the loan plus any price rise: about 4% a year before price changes in a provincial city, about nothing in Madrid city. This is a long-term, leveraged savings plan, and the app must say so plainly. People can still choose Madrid; showing each home's estimated cash flow lets them see it.
+7. **Still stands: will banks lend to 3–4 unrelated investors at 60–70%?** That's the biggest unknown (R-002) and needs the broker check (B-009, Sam's approval to contact).
+8. **Still stands: matching on money.** For co-investors, cash available, loan size, time horizon and how much risk they'll take are the core of a match. AGENTS.md section 4 bars filtering or ranking real people by money until D-009 is decided and a lawyer has reviewed it. Sam can change that rule; the lawyer question is B-113.
+9. **Still stands, smaller: the audience is people with €20,000–€35,000 to put in,** so the mission wording changes (Sam's call, with F-031). Selling a share while a tenant has a 5-year lease is harder: groups should agree an exit year that falls when a tenancy ends.
+
+**Revised recommendation:** go ahead with renting out as the focus. Sam's version keeps living together as a secondary option, which is option B in F-061. Before telling anyone it's for investors: the broker check (banks), and the lawyer on matching by money and on the investment line. Build first: renting out on the front page, each home's estimated cash flow with insurance and management included, and the group brief's investor items (B-114).
 
 ## Open questions
 - Does a co-owner of a share count as "titular" of that home for RDL 29/2026 art. 2.2 (two or fewer) and the large-holder threshold? (lawyer)
