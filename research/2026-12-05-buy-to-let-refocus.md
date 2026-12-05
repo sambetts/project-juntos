@@ -96,6 +96,34 @@ Returns are a year's figure on each owner's cash in; income tax is left out (a f
 
 **Revised recommendation:** go ahead with renting out as the focus. Sam's version keeps living together as a secondary option, which is option B in F-061. Before telling anyone it's for investors: the broker check (banks), and the lawyer on matching by money and on the investment line. Build first: renting out on the front page, each home's estimated cash flow with insurance and management included, and the group brief's investor items (B-114).
 
+## Reference case: a flat Sam bought in Valencia to let out (2026)
+_Added 2026-12-05 from Sam's own records (his workbook, the adviser's scorecard and signed contracts, read locally; the documents, address and anyone's details stay out of this repository). Bought for cash, no mortgage. Figures rounded; calculated in Python. Label: Reported (owner's records), not independently checked._
+
+| Item | Amount |
+|---|---|
+| Price | €110,000 (3 bedrooms, 75 m², 1970 building, 4th floor without a lift) |
+| Buying costs on top | about €37,900, or 34% of the price: ITP, notary and registry about €10,900 (a provision, not yet settled); buyer's property adviser about €4,800 and agency fee about €6,100, both including VAT; refurbishment and furniture about €16,100 |
+| All-in cost | about €147,900 |
+| Rent | €900 a month, let within about two months of completion (tenancy signed 2026-10-27) |
+| Running costs a year | about €2,100 the first year, €1,900 after (18–20% of rent): letting management about €1,100 the first year (a month's rent plus VAT, then 80% of that), rent guarantee about €450 (4.2% of rent), home insurance about €150, IBI and community fees about €430 (estimates) |
+| Yield | gross 9.8% on the price, 7.3% on the all-in cost; net about 5.4–5.5% on the all-in cost after running costs and an allowance for empty weeks and repairs (2% of rent plus 0.5% of the price, Assumption) |
+
+**What the same flat would look like as a group** (all-in cost as above; mortgage at 3.5% over 25 years, Assumption; banks lend on the price, not the refurbishment)
+
+| Set-up | Cash in, each | Cash a month, each | Cash return | Plus loan paid off |
+|---|---|---|---|---|
+| 4 owners, no mortgage | €37,000 | +€169 | +5.5% | — |
+| 2 owners, no mortgage | €74,000 | +€339 | +5.5% | — |
+| 4 owners, 60% mortgage | €20,500 | +€87 | +5.1% | +7.1% |
+| 4 owners, 70% mortgage | €17,700 | +€73 | +4.9% | +7.7% |
+
+**What it changes in the critique**
+1. **The near-zero cash yield was a feature of the homes I modelled (€200,000 and up at 4.7–6.5% gross), not of buying to let as such.** Cheap flats in high-demand cities can pay well: here, positive cash with a mortgage. The estimate each home shows (B-114) matters more than any average.
+2. **A cash group removes the joint mortgage altogether.** Four people with about €37,000 each could have bought this flat outright: no joint and several debt, so no R-030 at all, and the default rule only has to cover shared running costs. That's the strongest answer yet to the original worry. It fits cheaper homes (roughly under €150,000 all-in), which is where yields are highest. It's B-112's idea, now worth bringing forward.
+3. **Buying costs are about a third of the price on a cheap flat that needs work.** The group's estimate must include the agency fee, any adviser, ITP and notary, and refurbishment, or people will be badly surprised. It also means the first 4–5 years of net rent only pay back the costs of buying.
+4. **My cost assumptions held up.** The real rent guarantee was 4.2% of rent (I'd assumed 4%), and management about 8–10% of rent, a little above Housfy's quoted 6.5% plus VAT.
+5. **It's one flat, bought with professional help, in a strong market.** It shows what's possible, not what's typical.
+
 ## Open questions
 - Does a co-owner of a share count as "titular" of that home for RDL 29/2026 art. 2.2 (two or fewer) and the large-holder threshold? (lawyer)
 - Where is the line between introducing co-buyers and running collective investment (Ley 22/2014) or giving investment advice? (lawyer, CNMV)
