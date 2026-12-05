@@ -4,6 +4,13 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-061 · Refocus on buying to let out (or renting together)? · by 2026-12-12
+**Context (Sam, 2026-12-05, in Claude Code):** "I think we should reorientate this app. The problem of people being co-liable for a mortgage is too great a risk for living with someone you don't know. On the other hand, sharing a mortgage to rent out is a lot less risky. So we should rejig the focus. It's to buy a house to rent, or find a house to rent with others… People could if they really wanted also live with each other but that shouldn't be the focus." He asked for research and critiques first; not yet a decision.
+**Why:** `research/2026-12-05-buy-to-let-refocus.md`. The joint mortgage stays; rent roughly covers it outside Madrid (about +€14 a month each for four owners) and doesn't in Madrid. Each owner needs about €20,000–€35,000 in cash, so the audience becomes small investors. Matching matters less, and money matters more (off-limits for real people under D-009 until the lawyer has looked at it).
+**Options:** A, full pivot to co-investing to let; B, lead with renting out, keep living together as a secondary option, add investor items to the brief, and let real usage decide; C, pivot to groups renting a whole flat as tenants.
+**Recommendation:** B now (small and reversible), plus the lawyer questions in B-113.
+**If no answer:** nothing changes; the app keeps both purposes as now.
+
 ### F-060 · Put the joint-mortgage warning live (B-110, D-065) · by 2026-12-07 · CLOSED 2026-11-30: Sam in Claude Code: "push and deploy". Covers pushing `main` (test slot) and the production run for commits c58857b, 47534b2 and their records, that day
 **Why:** the line «Con una hipoteca conjunta, el banco normalmente puede reclamar el préstamo entero a cada uno de vosotros…» (and its English version) is built and committed: in the guide, and at the top of the next steps a group sees once it agrees on a home. Text only; no database change.
 **Ask:** say "push and deploy": I push `main` (deploys the test slot), check it there, then run the production deploy and check it live.

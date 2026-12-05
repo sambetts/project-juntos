@@ -2,6 +2,23 @@
 
 Newest first. Add an entry at the end of every session (`templates/session-handoff.md`). Don't edit old entries; correct them in a new one.
 
+## 2026-12-05 · Session 42: buying to let out instead of living together?
+**Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; Research with Finance and Legal & Compliance for the note; the CEO for the critique
+**Mode:** Build (D-023) · **Copy used:** canonical repository (D-022), `main`
+**Started from:** STATE.md "Last updated 2026-11-30 after Session 41" and the Session 41 entry. No new ANSWER in FOUNDER-QUEUE.md. Sam: refocus the app on buying a home together to let out, or finding a home to rent with others; living together no longer the focus; research the sector and critique it.
+**Goals:** 1. Research and critique the refocus. 2. Put the choice to Sam with a recommendation. 3. Update risks and backlog.
+**Needs Sam:** F-061 (refocus: A full pivot to co-investing, B lead with renting out and keep both, C renting together as tenants; recommendation B).
+**Did**
+- `research/2026-12-05-buy-to-let-refocus.md`: yields, investment mortgages, Euribor, eviction times, rivals and the renting-together market from web searches (Reported); RDL 29/2026 read in the BOE's consolidated PDF, converted locally (arts. 1, 2, 3.9, 4 and 6, and the note that Congress validated it on 2026-11-12: Verified). A web-fetch helper read the BOE page first; its article-level points were a summary, so only what I read in the PDF is labelled Verified. Cash flows for four co-owners calculated in Python (inputs labelled).
+- Records: F-061 with Sam's words (context, not a decision); R-031 (rent stops, joint mortgage remains) and R-032 (investment-platform and decree risk); B-113 (lawyer questions) and B-114 (option B's changes, blocked on F-061); STATE.md.
+
+**Decided:** nothing; the refocus is Sam's (F-061).
+**Approvals used:** none.
+**Learned:** RDL 29/2026 is kinder to small private landlords than the headlines suggest: a landlord who is a private person with two homes or fewer is outside the eviction suspension's main rule, and a first let below the reference index gets a 100% income-tax reduction. Buy-to-let margins are near zero at 70% loan-to-value, so returns depend on paying down the loan and price rises. Not confirmed: Banco de España's ~3% yield (press only), an official eviction time, whether a share counts as owning a home under art. 2.2, and lender appetite for unrelated co-investors.
+**Open or blocked:** F-061; B-114 waits on it. B-009's broker check still needs Sam's approval. F-057, F-058, F-054, F-055 still open.
+**Saved and checked:** `git status` and `git diff` compared with what was written: STATE.md, FOUNDER-QUEUE.md, BACKLOG.md, RISKS.md and the new note; no app files touched. LOG.md saved last; its check and the commit are confirmed in the closing report.
+**Next session should start with:** 1. F-061 if answered (B: B-114 spec, B-113 into the lawyer brief). 2. Otherwise F-057 (admin setting), B-106 (sign-up setting), B-107 (monitoring and the empty crawl).
+
 ## 2026-11-30 · Session 41: joint mortgages between strangers
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; Research with Legal & Compliance and Finance for the note
 **Mode:** Build (D-023) · **Copy used:** canonical repository (D-022), `main`
