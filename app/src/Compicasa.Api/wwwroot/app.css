@@ -846,3 +846,19 @@ footer.note details p{margin-block-start:6px;max-inline-size:80ch}
 .facts dd{margin:0}
 @media (max-width:560px){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}}
 .modmsgs li{display:block;padding:6px 0;border-bottom:1px solid var(--border)}
+
+/* 16. Session 42 (D-066): buying to rent out first. The estimate on home cards, the cash-or-mortgage switch, the shortlist's calculator */
+.letline{margin-block:6px 2px;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.letline .tag{margin-inline-end:4px}
+.letline.neg{color:var(--warn)}
+.letfund{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:.25rem 0 .5rem}
+.letcalc{margin-top:10px}
+.letcalc summary .hint{font-weight:400}
+.leform{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;margin:8px 0 10px}
+.lefield{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.leinput{display:flex;align-items:center;gap:4px}
+.leinput input{inline-size:100%;min-inline-size:0;font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.leinput i{font-style:normal;color:var(--muted)}
+table.costs.le th[scope=row]{white-space:normal}
+table.costs.le tr.sub th,table.costs.le tr.sub td{border-block-end-width:2px}
+table.costs.le tr.tot th,table.costs.le tr.tot td{font-size:15px;background:var(--surface-2)}

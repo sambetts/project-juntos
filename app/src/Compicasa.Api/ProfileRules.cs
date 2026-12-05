@@ -5,7 +5,8 @@ namespace Compicasa.Api;
 /// <summary>Server-side checks on what a user may save in their profile. Unknown values are rejected, not guessed.</summary>
 public static class ProfileRules
 {
-    public static Profile Default(string id, string name) => new() { Id = id, Name = name, Color = "#1b2230" };
+    // D-066: new accounts start on renting it out, the lead purpose; old profiles without a purpose still read as living there.
+    public static Profile Default(string id, string name) => new() { Id = id, Name = name, Color = "#1b2230", Purpose = Purposes.Let };
 
     public static (Profile? Profile, string? Problem) Clean(Profile input, Profile current)
     {

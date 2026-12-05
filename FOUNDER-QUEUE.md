@@ -4,7 +4,13 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
-### F-061 · Refocus on buying to let out (or renting together)? · by 2026-12-12
+### F-062 · Put "renting out first" on the test slot, then live · by 2026-12-08
+**Why:** B-114 is built and tested locally (132 .NET tests, browser test 128 of 128): the front page and sign-up lead with renting out, and each home a letting group sees shows an estimated rent and what each owner puts in and has left each month, with cash or a mortgage. Screenshots were shown in Claude Code. It changes public wording on the front page.
+**Ask:** say "push" to put it on the test slot (https://compicasa-test.azurewebsites.net, made-up people) and look there; then "deploy to production" when you're happy.
+**Recommendation:** push now; production after you've tried it on your phone.
+**If no answer:** it stays local; nothing changes on either site.
+
+### F-061 · Refocus on buying to let out (or renting together)? · by 2026-12-12 · CLOSED 2026-12-05: Sam in Claude Code: "Go with B and lets see what it looks like." (D-066). Covers building B-114 and showing it to him; not a push, deploy or change to the money-matching rule
 **Context (Sam, 2026-12-05, in Claude Code):** "I think we should reorientate this app. The problem of people being co-liable for a mortgage is too great a risk for living with someone you don't know. On the other hand, sharing a mortgage to rent out is a lot less risky. So we should rejig the focus. It's to buy a house to rent, or find a house to rent with others… People could if they really wanted also live with each other but that shouldn't be the focus." He asked for research and critiques first; not yet a decision.
 **Why:** `research/2026-12-05-buy-to-let-refocus.md`. The joint mortgage stays; rent roughly covers it outside Madrid (about +€14 a month each for four owners) and doesn't in Madrid. Each owner needs about €20,000–€35,000 in cash, so the audience becomes small investors. Matching matters less, and money matters more (off-limits for real people under D-009 until the lawyer has looked at it).
 **Options:** A, full pivot to co-investing to let; B, lead with renting out, keep living together as a secondary option, add investor items to the brief, and let real usage decide; C, pivot to groups renting a whole flat as tenants.

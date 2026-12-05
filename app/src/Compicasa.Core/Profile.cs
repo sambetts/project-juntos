@@ -97,11 +97,11 @@ public static class Purposes
     public const string Live = "live", Let = "let";
     public static readonly string[] All = [Live, Let];
 
-    /// <summary>A made-up person's purpose: about one in four lets, steady for the same id, so the day's other answers stay as they were.</summary>
+    /// <summary>A made-up person's purpose: about half let since D-066 (one in four before), steady for the same id, so the day's other answers stay as they were.</summary>
     public static string DemoFor(string id)
     {
         var h = 2166136261u;
         foreach (var ch in "purpose|" + id) { h ^= ch; h *= 16777619u; }
-        return h % 4 == 0 ? Let : Live;
+        return h % 2 == 0 ? Let : Live;
     }
 }

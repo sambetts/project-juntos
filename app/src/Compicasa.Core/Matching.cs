@@ -333,8 +333,11 @@ public static class Matching
         var r = new List<Topic>();
         if (all.Count > 0 && Letting(all))
         {
-            // Buying to rent out (B-063): prompts for a conversation and the lawyer, never advice.
+            // Buying to rent out (B-063, D-066): prompts for a conversation and the lawyer, never advice.
+            r.Add(new Topic("agLetFund", null));
+            r.Add(new Topic("agLetHold", null));
             r.Add(new Topic("agLetKind", null));
+            r.Add(new Topic("agLetCover", null));
             r.Add(new Topic("agLetManage", null));
             r.Add(new Topic("agLetMoney", null));
             r.Add(new Topic("agDecisions", null));

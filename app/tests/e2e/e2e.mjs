@@ -143,7 +143,8 @@ async function submitAndExpect(re, label) {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await send('Page.navigate', { url: base + '/' });
   await until(`!!document.querySelector('#story .st-svg')`, 'story renders on the front page');
-  ok(/para vivir en ella o para alquilarla/.test(await js(`document.querySelector('.lhero .lead')?.textContent||''`)), 'front page: the opening line covers renting out');
+  ok(/para alquilarla, o para vivir en ella/.test(await js(`document.querySelector('.lhero .lead')?.textContent||''`)), 'front page: the opening line leads with renting out (D-066)');
+  ok(await js(`Story.state().mode==='let'&&document.querySelector('#story .st-mode').dataset.stMode==='let'`), 'story: starts on renting out, listed first (D-066)');
   await js(`document.getElementById('story').scrollIntoView({block:'center'});1`);
   await until(`Story.state().playing&&Story.state().t>.3`, 'story plays when it comes into view');
   const playLabel = () => js(`document.querySelector('#story .st-play').getAttribute('aria-label')`);
@@ -152,12 +153,12 @@ async function submitAndExpect(re, label) {
   ok(!(await js('Story.state().playing')) && (await playLabel()) !== before, 'story: the play button pauses and relabels');
   await click('#story [data-st-ch="2"]');
   ok(await js(`(s=>s.playing&&s.t>=13&&s.t<14)(Story.state())&&document.querySelector('#story [data-st-ch="2"]').getAttribute('aria-current')==='step'`), 'story: chapter 3 jumps there and plays');
-  await click('#story [data-st-mode="let"]');
-  ok(await js(`(s=>s.mode==='let'&&s.t>=13)(Story.state())&&document.querySelector('#story [data-st-mode="let"]').getAttribute('aria-pressed')==='true'`), 'story: the switch changes purpose and keeps its place');
+  await click('#story [data-st-mode="live"]');
+  ok(await js(`(s=>s.mode==='live'&&s.t>=13)(Story.state())&&document.querySelector('#story [data-st-mode="live"]').getAttribute('aria-pressed')==='true'`), 'story: the switch changes purpose and keeps its place');
   await js('Story.pause();Story.seek(Story.state().end);1');
-  ok(await js(`(b=>!!b&&b.offsetParent!==null&&/vivir/.test(b.textContent))(document.querySelector('#story .st-inv'))`), 'story: the end offers the other purpose');
+  ok(await js(`(b=>!!b&&b.offsetParent!==null&&/alquilar/.test(b.textContent))(document.querySelector('#story .st-inv'))`), 'story: the end offers the other purpose');
   await click('#story .st-inv');
-  ok(await js(`(s=>s.mode==='live'&&s.playing&&s.t<1)(Story.state())&&document.activeElement===document.querySelector('#story .st-play')`), 'story: the offer plays the other story and moves focus to play');
+  ok(await js(`(s=>s.mode==='let'&&s.playing&&s.t<1)(Story.state())&&document.activeElement===document.querySelector('#story .st-play')`), 'story: the offer plays the other story and moves focus to play');
   await js('Story.pause();Story.seek(20);1');
   await click('#menu-btn');
   await click('#menu [data-action="lang"][data-id="en"]');
@@ -225,17 +226,19 @@ for (const [w, h, mobile, tag] of [[390, 844, true, 'phone'], [1280, 900, false,
     // The onboarding wizard: ten steps to live in the home (eight to rent it out, B-063), matches locked until the end.
     await until(`!!document.querySelector('.wizard')`, 'onboarding wizard starts');
     ok(await js(`!document.querySelector('#tabs [data-tab]')`), 'no tabs until onboarding is done');
-    ok(/Paso 1 de 10/.test(await text()), 'wizard shows its progress');
+    ok(/Paso 1 de 8/.test(await text()), 'wizard shows its progress (renting out first: eight steps, D-066)');
     ok(await js(`document.getElementById('f-name').value`) === 'Prueba', 'wizard starts from the name given at sign-up');
     await shot(tag + '-2-wizard-1-es');
     await click('[data-action="wiz-next"]');
-    await until(`/Paso 2 de 10/.test(document.body.innerText)`, 'wizard step 2');
-    // B-063: what the home is for. To live in by default; renting it out shortens the wizard.
-    ok(await js(`document.querySelector('input[data-field="purpose"][value="live"]').checked && /Para alquilar/.test(document.body.innerText)`), 'wizard asks what the home is for, to live in by default');
-    await click('input[data-field="purpose"][value="let"]');
-    await until(`/Paso 2 de 8/.test(document.body.innerText) && document.querySelector('#actionbar')?.innerText.includes('Guardado')`, 'renting it out skips the living-together steps');
+    await until(`/Paso 2 de 8/.test(document.body.innerText)`, 'wizard step 2');
+    // B-063, D-066: what the home is for. Renting it out first, and by default; living there adds the living-together steps.
+    ok(await js(`document.querySelector('input[data-field="purpose"][value="let"]').checked && document.querySelector('input[data-field="purpose"]').value==='let' && /Para vivir/.test(document.body.innerText)`), 'wizard asks what the home is for, renting it out first and by default');
     await click('input[data-field="purpose"][value="live"]');
-    await until(`/Paso 2 de 10/.test(document.body.innerText) && document.querySelector('#actionbar')?.innerText.includes('Guardado')`, 'and living there brings them back');
+    await until(`/Paso 2 de 10/.test(document.body.innerText) && document.querySelector('#actionbar')?.innerText.includes('Guardado')`, 'living there adds the living-together steps');
+    await click('input[data-field="purpose"][value="let"]');
+    await until(`/Paso 2 de 8/.test(document.body.innerText) && document.querySelector('#actionbar')?.innerText.includes('Guardado')`, 'and renting it out takes them away again');
+    await click('input[data-field="purpose"][value="live"]');
+    await until(`/Paso 2 de 10/.test(document.body.innerText) && document.querySelector('#actionbar')?.innerText.includes('Guardado')`, 'the rest of this test lives there');
     await click('[data-action="wiz-next"]');
     await until(`/Paso 3 de 10/.test(document.body.innerText)`, 'wizard step 3');
     await click('[data-action="preset"][data-id="room"]');

@@ -19,8 +19,11 @@ public class SocialTests : IClassFixture<AppFactory>
     static async Task<(HttpClient C, string Id)> PersonAsync(AppFactory app, string name)
     {
         var c = app.Browser();
-        var id = await AppFactory.SignUpAsync(c, NewEmail(), name);
+        // As in the app: the profile first, then finishing sign-up (which tells compatible people someone joined, D-059).
+        // New accounts start on renting out (D-066), so the order matters for the "nearby" notice.
+        var id = await AppFactory.SignUpAsync(c, NewEmail(), name, onboard: false);
         await c.PutAsJsonAsync("/api/profile", ApiTests.RoomProfile(name));
+        Assert.Equal(HttpStatusCode.OK, (await c.PostAsync("/api/me/onboarded", null)).StatusCode);
         return (c, id);
     }
     Task<(HttpClient C, string Id)> PersonAsync(string name) => PersonAsync(_app, name);

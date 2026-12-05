@@ -394,7 +394,7 @@ const HOUSE='M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5';
 const I={live:ico(HOUSE+'M13.8 11.6a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0zM8.4 20c.3-2.3 1.7-3.6 3.6-3.6s3.3 1.3 3.6 3.6'),
   let:ico(HOUSE+'M10.7 15.5a1.7 1.7 0 1 1-3.4 0a1.7 1.7 0 1 1 3.4 0zM10.7 15.5h5.8M15 15.5v1.7M16.5 15.5v1.3'),
   play:ico('M8 5.5v13l10.5-6.5z','st-fill st-i-play'),pause:ico('M8.5 5.5v13M15.5 5.5v13','st-i-pause'),replay:ico('M4.5 12a7.5 7.5 0 1 0 2.2-5.3M6.7 2.7v4h4','st-i-replay')};
-const st={t:0,playing:false,mode:'live',started:false,done:false,userPaused:false,auto:false,inView:false};
+const st={t:0,playing:false,mode:'let',started:false,done:false,userPaused:false,auto:false,inView:false};
 let host=null,raf=0,last=0,io=null,beat=-1,fresh=false,rz=0;
 function capFor(b,live){
   const s=t('lSteps'),T=(i,k)=>[s[i][0],t(k)];
@@ -489,7 +489,7 @@ function mount(root){
   FAM=getComputedStyle(fig).fontFamily||FAM;
   if(RM.matches&&!st.started){st.t=END;st.done=st.started=true;}
   const mode=m=>'<button type="button" class="st-mode" data-st-mode="'+m+'" aria-pressed="false">'+I[m]+'<span>'+esc(t(m==='live'?'purposeLive':'purposeLet'))+'</span></button>';
-  fig.innerHTML='<div class="st-modes" role="group" aria-label="'+esc(t('purposeH'))+'">'+mode('live')+mode('let')+'</div><div class="st-stage"></div>'
+  fig.innerHTML='<div class="st-modes" role="group" aria-label="'+esc(t('purposeH'))+'">'+mode('let')+mode('live')+'</div><div class="st-stage"></div>'
     +'<div class="st-ctl"><button type="button" class="st-play" data-st="play">'+I.play+I.pause+I.replay+'<span class="st-lbl">'+esc(t('stReplay'))+'</span></button>'
     +'<div class="st-chs" role="group" aria-label="'+esc(t('stChaps'))+'">'+[0,1,2,3].map(i=>'<button type="button" class="st-ch" data-st-ch="'+i+'"><span aria-hidden="true">'+(i+1)+'</span><i aria-hidden="true"><b></b></i></button>').join('')+'</div>'
     +'<button type="button" class="btn small st-inv" data-st="invite"><span class="st-il"></span> <span aria-hidden="true">→</span></button></div>'

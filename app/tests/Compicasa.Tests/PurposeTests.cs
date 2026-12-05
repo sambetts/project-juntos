@@ -82,7 +82,7 @@ public class PurposeTests
         Assert.Equal(95, hb.M2); // (3 x 12 + 5 + 42) x 1.15 = 95.45
         Assert.Empty(Matching.RoomPlan([a, b]));
         Assert.Empty(Matching.PlacementTips([a, b], "a"));
-        Assert.Equal(["agLetKind", "agLetManage", "agLetMoney", "agDecisions", "agExit"], Matching.AgreementTopics([a, b]).Select(t => t.Key));
+        Assert.Equal(["agLetFund", "agLetHold", "agLetKind", "agLetCover", "agLetManage", "agLetMoney", "agDecisions", "agExit"], Matching.AgreementTopics([a, b]).Select(t => t.Key));
         // The same two buying to live in get the usual brief.
         a.Purpose = b.Purpose = Purposes.Live;
         Assert.Equal(5, Matching.Brief([a, b]).Beds);
@@ -90,13 +90,13 @@ public class PurposeTests
     }
 
     [Fact]
-    public void Made_up_people_the_prototype_ones_live_and_about_a_quarter_of_each_batch_lets()
+    public void Made_up_people_the_prototype_ones_live_and_about_half_of_each_batch_lets()
     {
         Assert.All(Seeds.Profiles(), p => Assert.Equal(Purposes.Live, p.Purpose));
         var day = new DateOnly(2026, 11, 23);
         var batch = DemoGenerator.Batch(day);
         var lets = batch.Where(p => p.IsLet()).ToList();
-        Assert.InRange(lets.Count, 3, 15);
+        Assert.InRange(lets.Count, 8, 22);
         Assert.Equal(batch.Select(p => p.Purpose), DemoGenerator.Batch(day).Select(p => p.Purpose));
         Assert.All(lets, p => Assert.Matches("alquil", p.Bio!.Es));
         // Most made-up people buying to let can match someone else in the batch (some look in another city).
@@ -136,13 +136,13 @@ public class PurposeApiTests : IClassFixture<AppFactory>
     }
 
     [Fact]
-    public async Task Purpose_is_saved_checked_and_defaults_to_living_there()
+    public async Task Purpose_is_saved_checked_and_new_accounts_start_on_renting_out()
     {
         var c = _app.Browser();
         await AppFactory.SignUpAsync(c, $"purpose-{Guid.NewGuid():N}@example.com", "Nuria");
+        Assert.Equal("let", (await c.GetFromJsonAsync<JsonElement>("/api/profile")).GetProperty("purpose").GetString()); // D-066
+        Assert.Equal(HttpStatusCode.OK, (await c.PutAsJsonAsync("/api/profile", Profile("Nuria", "live"))).StatusCode);
         Assert.Equal("live", (await c.GetFromJsonAsync<JsonElement>("/api/profile")).GetProperty("purpose").GetString());
-        Assert.Equal(HttpStatusCode.OK, (await c.PutAsJsonAsync("/api/profile", Profile("Nuria", "let"))).StatusCode);
-        Assert.Equal("let", (await c.GetFromJsonAsync<JsonElement>("/api/profile")).GetProperty("purpose").GetString());
         Assert.Equal(HttpStatusCode.BadRequest, (await c.PutAsJsonAsync("/api/profile", Profile("Nuria", "holiday"))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await c.PutAsJsonAsync("/api/profile", Profile("Nuria", null))).StatusCode);
     }
@@ -181,7 +181,7 @@ public class PurposeApiTests : IClassFixture<AppFactory>
         Assert.Equal("let", home.GetProperty("purpose").GetString());
         Assert.Equal(0, home.GetProperty("rooms").GetArrayLength());
         Assert.Equal(0, home.GetProperty("tips").GetArrayLength());
-        Assert.Equal("agLetKind", home.GetProperty("topics")[0].GetProperty("key").GetString());
+        Assert.Equal("agLetFund", home.GetProperty("topics")[0].GetProperty("key").GetString());
         Assert.Equal(2, home.GetProperty("brief").GetProperty("beds").GetInt32());
         Assert.Equal(HttpStatusCode.OK, (await a.GetAsync($"/api/groups/{gid}/homes")).StatusCode);
 

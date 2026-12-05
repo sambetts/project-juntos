@@ -457,7 +457,7 @@ function viewLegal(kind){
 }
 
 const SECTIONS={
-  purpose:u=>`<div class="field"><span class="label">${esc(t('purposeQ'))}</span><div class="seg purpose" role="radiogroup" aria-label="${esc(t('purposeQ'))}">${['live','let'].map(id=>`<label class="opt"><input type="radio" name="f-purpose" data-field="purpose" value="${id}"${u.purpose===id?' checked':''}>${optLabel(purposeLabel(id),t(id==='let'?'purposeLetHint':'purposeLiveHint'))}</label>`).join('')}</div></div>
+  purpose:u=>`<div class="field"><span class="label">${esc(t('purposeQ'))}</span><div class="seg purpose" role="radiogroup" aria-label="${esc(t('purposeQ'))}">${['let','live'].map(id=>`<label class="opt"><input type="radio" name="f-purpose" data-field="purpose" value="${id}"${u.purpose===id?' checked':''}>${optLabel(purposeLabel(id),t(id==='let'?'purposeLetHint':'purposeLiveHint'))}</label>`).join('')}</div></div>
 <p class="hint">${esc(t('purposeNote'))}</p>`,
   letting:u=>`${selectField('bedrooms',t('letBedsLabel'),[1,2,3,4],u.bedrooms)}
 ${selectField('maxHouseholds',t('letMaxLabel'),[{id:2,label:t('maxHH2')},{id:3,label:'3'},{id:4,label:t('maxHH4')}],u.maxHouseholds)}
@@ -1079,7 +1079,8 @@ const HSORTS={
   priceUp:(a,b)=>(a.price||9e9)-(b.price||9e9),
   priceDown:(a,b)=>(b.price||0)-(a.price||0),
   pm2:(a,b)=>(a.pm2||9e9)-(b.pm2||9e9),
-  size:(a,b)=>(b.m2||0)-(a.m2||0)
+  size:(a,b)=>(b.m2||0)-(a.m2||0),
+  cash:(a,b)=>((letEst(b,2)||{eachM:-9e9}).eachM-(letEst(a,2)||{eachM:-9e9}).eachM)
 };
 function hfFor(gid){if(!S.hf||S.hf.gid!==gid)S.hf={gid:gid,pmin:null,pmax:null,beds:0,m2:0,types:[],areas:[],energy:'',must:false,real:false,sort:'fit',show:12};return S.hf;}
 function hfActive(f){return (f.pmin!=null)+(f.pmax!=null)+!!f.beds+!!f.m2+!!f.types.length+!!f.areas.length+!!f.energy+f.must+f.real;}
@@ -1101,7 +1102,7 @@ function homesSection(gid){
   else if(!r.data.homes.length)body=`<div class="card empty left"><p><b>${esc(t('homesNoneH'))}</b></p><ul class="tips">${t('homesNoneTips').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${S.home?`<a class="btn" href="${groupHash(S.home,'brief')}">${esc(t('homesNoneBtn'))}</a>`:''}</div>`;
   else body=homesExplorer(gid);
   const count=r&&r.data?`<p class="hint">${esc(t('homesCount',r.data.considered,r.data.real>0))}</p>`:'';
-  const letNote=S.home&&S.home.purpose==='let'?`<p class="hint">${esc(t('letHomesNote'))}</p>`:'';
+  const letNote=S.home&&S.home.purpose==='let'?`${letFundSwitch()}<p class="hint">${esc(t('letHomesNote'))} ${esc(t('leCardNote'))}</p>`:'';
   return `<section class="explorer" id="homes">${count}${letNote}${r&&r.data?budgetLine(r.data):''}${body}<p class="hint mt">${esc(t('homesLead'))} ${esc(t('homesNote'))} <a class="quiet" href="#sources">${esc(t('srcLinkHomes'))}</a></p></section>`;
 }
 /* The group's combined maximum budget (B-058, D-044): the total, never anyone's own figure, and who hasn't set one */
@@ -1119,7 +1120,7 @@ function homesExplorer(gid){
   const bedOpts=[];for(let b=bedsMin+1;b<=Math.min(bedsMax,bedsMin+3);b++)bedOpts.push(b);
   const pmin=f.pmin==null?plo:f.pmin,pmax=f.pmax==null?phi:f.pmax;
   const mode=S.hview==='market'?'market':'list';
-  const bar=`<div class="hxbar"><div class="seg2" role="group" aria-label="${esc(t('hxView'))}"><button type="button" class="chipbtn" data-action="hview" data-v="list" aria-pressed="${mode==='list'}">${esc(t('hxList'))}</button><button type="button" class="chipbtn" data-action="hview" data-v="market" aria-pressed="${mode==='market'}">${esc(t('hxMarket'))}</button></div><span class="spacer"></span><label class="sr" for="hx-sort">${esc(t('hxSort'))}</label><select id="hx-sort" data-hf="sort" class="inline">${Object.keys(HSORTS).map(k=>`<option value="${k}"${f.sort===k?' selected':''}>${esc(t('sort_'+k))}</option>`).join('')}</select></div>`;
+  const bar=`<div class="hxbar"><div class="seg2" role="group" aria-label="${esc(t('hxView'))}"><button type="button" class="chipbtn" data-action="hview" data-v="list" aria-pressed="${mode==='list'}">${esc(t('hxList'))}</button><button type="button" class="chipbtn" data-action="hview" data-v="market" aria-pressed="${mode==='market'}">${esc(t('hxMarket'))}</button></div><span class="spacer"></span><label class="sr" for="hx-sort">${esc(t('hxSort'))}</label><select id="hx-sort" data-hf="sort" class="inline">${Object.keys(HSORTS).filter(k=>k!=='cash'||(S.home&&S.home.purpose==='let')).map(k=>`<option value="${k}"${f.sort===k?' selected':''}>${esc(t('sort_'+k))}</option>`).join('')}</select></div>`;
   const controls=`<details class="filters" id="hx-filters"${S.hfOpen?' open':''}><summary><b>${esc(t('hxFilters'))}</b>${n?` <span class="count">${n}</span>`:''}<span class="hint fsum">${esc(t('hxFiltersHint'))}</span></summary>
 <div class="fgrid">
 <div class="fcell wide"><span class="label">${esc(t('hxPrice'))} <output id="hx-price-out" class="hint">${esc(euros(pmin))} – ${esc(euros(pmax))}</output></span>
@@ -1159,7 +1160,7 @@ ${areaBars?`<figure class="chartcard"><figcaption><b>${esc(t('chAreaH'))}</b></f
 </div>`;
   if(market)return `${tiles}${charts}<p class="center"><button type="button" class="btn" data-action="hview" data-v="list">${esc(t('hxSeeList',sel.length))}</button></p>`;
   const shown=sel.slice(0,f.show),more=sel.length-shown.length;
-  return `${tiles}<ul class="homes">${shown.map(x=>homeItem(x,medPm2,true,'',{noScore:sameScore(sel)})).join('')}</ul>${more>0?`<p class="center mt"><button type="button" class="btn" data-action="more-homes">${esc(t('moreHomes',Math.min(12,more),more))}</button></p>`:''}`;
+  return `${tiles}<ul class="homes">${shown.map(x=>homeItem(x,medPm2,true,'',{noScore:sameScore(sel),let:S.home&&S.home.purpose==='let'?letOwners(S.home):0})).join('')}</ul>${more>0?`<p class="center mt"><button type="button" class="btn" data-action="more-homes">${esc(t('moreHomes',Math.min(12,more),more))}</button></p>`:''}`;
 }
 function scatter(w,pts,selIds,refPm2){
   if(!pts.length)return '';
@@ -1283,7 +1284,7 @@ function homeItem(x,medPm2,onGroup,extra,o){
   return `<li class="home" id="home-${esc(x.id)}"><div class="home-vis${photo?' has-photo':''}">${photo}${planSvg(x)}${energy}${x.isDemo?`<span class="demo">${esc(t('demoHomeTag'))}</span>`:''}</div>
 <div class="home-top"><b class="price">${esc(euros(x.price))}</b>${o.noScore?'':`<div class="ring sm ${cls}" data-p="${x.score}" role="img" aria-label="${esc(t('homeFit',x.score))}"><b>${x.score}</b></div>`}</div>
 <div class="pm2">${x.pm2?esc(num(Math.round(x.pm2))+' €/m²'):''} ${delta}</div>
-<div>${esc(facts)}</div><div class="who">${esc(where)} · ${esc(x.isDemo?t('demoAgency'):x.agency)}</div><div class="home-tags">${tags}</div>${check}<div class="row">${link}${onGroup?slButton(x.id):''}${extra||''}</div></li>`;
+<div>${esc(facts)}</div><div class="who">${esc(where)} · ${esc(x.isDemo?t('demoAgency'):x.agency)}</div>${o.let?letLine(letEst(x,o.let)):''}<div class="home-tags">${tags}</div>${check}<div class="row">${link}${onGroup?slButton(x.id):''}${extra||''}</div></li>`;
 }
 /* ---------- house voting (B-056): a shortlist, three yes rounds, then the "agreed" pack ----------
    Votes on a stage stay hidden until everyone still in has voted; a price change or a newcomer means voting again.
@@ -1296,6 +1297,58 @@ const SL_NOTES=['shortlisted','agreeView','agreeOffer','agreed'];
    region charges at that price, so the estimate isn't too low. */
 const COSTS={deposit:0.20,other:0.015};
 function itpFor(home){const r=home&&areaRegion(home.area),v=itpTax(home&&home.price,r);return {rate:v.rate,region:r?tx(r.label):null};}
+/* D-066: buying to rent out. An estimate of the rent and of each owner's cash flow from typical figures: never a promise or advice.
+   Gross yields on asking prices, idealista Q2 2026 (Reported): Madrid city 4.7%, Barcelona 5.2%, Spain 6.5%; Madrid's outer towns 5.5%
+   (Assumption). Running costs (research/2026-12-05-buy-to-let-refocus.md, Sam's reference case and quotes): letting agency 8% plus VAT,
+   rent-default insurance 4% of the rent, home insurance 150 € a year, IBI and community fees 0.4% of the price, repairs and empty weeks
+   2% of the rent plus 0.5% of the price. A mortgage for a home to let: 60% of the price at 3.5% over 25 years (Assumptions). No income tax. */
+const LET={mgmt:0.08*1.21,cover:0.04,home:150,local:0.004,empty:0.02,repairs:0.005,ltv:60,rate:3.5,years:25};
+function letYield(area){if(area==='centre'||area==='city')return 4.7;if(area==='north'||area==='south'||area==='east')return 5.5;if(area==='p08')return 5.2;return 6.5;}
+function letOwners(h){const ids={};ids[S.me.id]=1;((h&&h.members)||[]).forEach(m=>{if(m.status==='accepted'||m.status==='pending')ids[m.id]=1;});return Math.max(2,Object.keys(ids).length);}
+function letIn(id){S.letIn=S.letIn||{};return S.letIn[id]||(S.letIn[id]={});}
+function letFund(){return S.letFund==='loan'?'loan':'cash';}
+function letEst(home,n,o){
+  const P=home&&home.price;if(!P)return null;o=o||{};
+  const y=letYield(home.area),rentM=o.rent!=null?o.rent:Math.round(P*y/100/12/10)*10;
+  const tax=itpFor(home),buy=P*(tax.rate/100+COSTS.other),extra=(o.setup||0)+(o.fees||0),allIn=P+buy+extra;
+  const ltv=o.ltv!=null?o.ltv:LET.ltv,rate=o.rate!=null?o.rate:LET.rate,fund=o.fund||letFund();
+  const loan=fund==='loan'?P*ltv/100:0,r=rate/100/12,k=LET.years*12,payM=loan?(r?loan*r/(1-Math.pow(1+r,-k)):loan/k):0;
+  const rentY=rentM*12,run=rentY*(LET.mgmt+LET.cover+LET.empty)+LET.home+P*(LET.local+LET.repairs);
+  const netY=rentY-run,cashIn=allIn-loan,flowY=netY-payM*12;
+  return {P:P,y:y,ownRent:o.rent!=null,rentM:rentM,tax:tax,buy:buy,extra:extra,allIn:allIn,fund:fund,ltv:ltv,rate:rate,loan:loan,payM:payM,rentY:rentY,run:run,netY:netY,cashIn:cashIn,flowY:flowY,n:n,
+    eachIn:cashIn/n,eachM:flowY/12/n,ret:cashIn>0?flowY/cashIn*100:0};
+}
+function signedEur(v){const r=Math.round(v);return (r>0?'+':(r<0?'−':''))+euros(Math.abs(r));}
+/* One line on a home card for a letting group */
+function letLine(e){
+  if(!e)return '';
+  return `<div class="letline${e.eachM<0?' neg':''}"><span class="tag tip">${esc(t('leTag'))}</span> ${esc(t('leCard',euros(e.rentM),euros(Math.round(e.eachIn/100)*100),signedEur(e.eachM),num(e.ret,1)))}</div>`;
+}
+/* The group's choice for estimates: cash between you, or a mortgage (kept on this device only) */
+function letFundSwitch(){
+  return `<div class="letfund"><span class="hint">${esc(t('leFundQ'))}</span><div class="seg2" role="group" aria-label="${esc(t('leFundQ'))}"><button type="button" class="chipbtn" data-action="let-fund" data-v="cash" aria-pressed="${letFund()==='cash'}">${esc(t('leCash'))}</button><button type="button" class="chipbtn" data-action="let-fund" data-v="loan" aria-pressed="${letFund()==='loan'}">${esc(t('leLoan'))}</button></div></div>`;
+}
+/* The full estimate for one home, with the rent and costs editable: on the shortlist and in the agreed pack */
+function letCalc(h,o,open){
+  const inp=letIn(o.id),n=letOwners(h),e=letEst(o,n,inp);if(!e)return '';
+  const field=(k,label,val,step,suffix)=>`<label class="lefield"><span>${esc(label)}</span><span class="leinput"><input type="number" inputmode="decimal" min="0" step="${step}" data-le="${k}" data-id="${esc(o.id)}" value="${val}">${suffix?`<i>${esc(suffix)}</i>`:''}</span></label>`;
+  const row=(label,v,cls)=>`<tr${cls?` class="${cls}"`:''}><th scope="row">${esc(label)}</th><td>${v}</td></tr>`;
+  const loanRows=e.fund==='loan'?row(t('leRowLoan',num(e.ltv)),esc(euros(Math.round(e.loan)))):'';
+  const payRow=e.fund==='loan'?row(t('leRowPay',num(e.rate,1)),esc('−'+euros(Math.round(e.payM*12)))):'';
+  return `<details class="quietbox letcalc"${open?' open':''}><summary><b>${esc(t('leH'))}</b> <span class="hint">${esc(t('leSum',signedEur(e.eachM),num(e.ret,1)))}</span></summary>
+<p class="hint">${esc(t('leLead'))}</p>
+${letFundSwitch()}
+<div class="leform">${field('rent',t('leRent'),e.rentM,10,'€')}${field('setup',t('leSetup'),inp.setup||0,500,'€')}${field('fees',t('leFees'),inp.fees||0,500,'€')}${e.fund==='loan'?field('ltv',t('leLtv'),e.ltv,5,'%')+field('rate',t('leRate'),e.rate,0.1,'%'):''}</div>
+<div class="tablewrap"><table class="costs le"><tbody>
+${row(t('leRowPrice'),esc(euros(e.P)))}${row(t('leRowBuy',num(e.tax.rate,2)),esc(euros(Math.round(e.buy))))}${e.extra?row(t('leRowExtra'),esc(euros(Math.round(e.extra)))):''}${row(t('leRowAll'),`<b>${esc(euros(Math.round(e.allIn)))}</b>`,'sub')}
+${loanRows}${row(t('leRowCash',e.n),`<b>${esc(euros(Math.round(e.cashIn)))}</b> · ${esc(t('leEach',euros(Math.round(e.eachIn))))}`,'sub')}
+${row(t('leRowRent'),esc(euros(Math.round(e.rentY))))}${row(t('leRowRun'),esc('−'+euros(Math.round(e.run))))}${payRow}
+${row(t('leRowLeft'),`<b>${esc(signedEur(e.flowY))}</b>`,'sub')}${row(t('leRowEachM',e.n),`<b>${esc(signedEur(e.eachM))}</b>`,'tot')}${row(t('leRowRet'),esc(num(e.ret,1)+' %'))}
+</tbody></table></div>
+<p class="hint">${esc(e.ownRent?t('leRentOwn'):t('leRentFrom',num(e.y,1)))} ${esc(t('leNote',num(e.tax.rate,2),e.tax.region||t('leAnyRegion')))}</p>
+${e.fund==='loan'?`<p class="hint joint">${esc(t('pkJoint'))}</p>`:`<p class="hint">${esc(t('leCashNote'))}</p>`}
+</details>`;
+}
 const COPY={};
 async function loadShortlist(gid){
   if(!S.sl||S.sl.gid!==gid)S.sl={gid:gid,loading:true};
@@ -1348,7 +1401,7 @@ function candItem(h,sl,x){
     act=`<div class="vote"><b>${esc(t('q_'+x.stageName))}</b><div class="seg">${['yes','maybe','no'].map(btn).join('')}</div>${reasons}</div>`;
   }
   const people=`<ul class="voters">${x.votes.map(v=>`<li>${avatar(v.id,26)}<span>${esc(dn(v.id))}</span>${voteChip(v)}</li>`).join('')}</ul>${x.stage<3&&!x.revealed?`<p class="hint">${esc(t('slHidden'))}</p>`:''}`;
-  const extra=x.stage===3?agreedPack(h,sl,x):(x.stage>=1&&!x.gone?emailCard(sl,x,'view'):'');
+  const extra=(h.purpose==='let'&&o.price&&!x.gone?letCalc(h,o,x.stage===3):'')+(x.stage===3?agreedPack(h,sl,x):(x.stage>=1&&!x.gone?emailCard(sl,x,'view'):''));
   const meta=`${esc(t('slAddedBy',dn(x.addedBy)))}${x.canRemove?` · <button type="button" class="linkbtn" data-action="sl-remove" data-id="${x.id}">${esc(t('slRemove'))}</button>`:''}`;
   return `<li class="card cand${x.stage===3?' agreed':''}" id="cand-${x.id}">
 <div class="cand-head"><div><b class="price">${esc(euros(o.price))}</b> ${x.stage===3?`<span class="pill ok">${esc(t('slAgreedPill'))}</span>`:''}<div>${esc(facts)}</div><div class="who">${esc(where)} · ${esc(o.isDemo?t('demoAgency'):o.agency)}</div></div><div class="ring sm ${cls}" data-p="${o.score}" role="img" aria-label="${esc(t('homeFit',o.score))}"><b>${o.score}</b></div></div>
@@ -1364,7 +1417,7 @@ function slShares(h,ids){
 function agreedPack(h,sl,x){
   const o=x.home,P=o.price,ids=sl.voters;
   let cost='';
-  if(P){
+  if(P&&h.purpose!=='let'){
     const tax=itpFor(o),sh=slShares(h,ids),up=COSTS.deposit+tax.rate/100+COSTS.other,loan=1-COSTS.deposit;
     const row=s=>`<tr><th scope="row">${esc(dn(s.id))}</th><td>${num(Math.round(s.share*100))} %</td><td class="c-price">${esc(euros(Math.round(P*s.share)))}</td><td>${esc(euros(Math.round(P*up*s.share)))}</td><td>${esc(euros(Math.round(P*loan*s.share)))}</td></tr>`;
     cost=`<section class="pack"><h4>${esc(t('pkCostH'))}</h4>
@@ -1378,12 +1431,12 @@ ${h.rooms&&h.rooms.length?`<div class="seg2" role="group" aria-label="${esc(t('p
   const key='q'+x.id;COPY[key]=t('pkQH')+'\n\n'+qs.map((q,i)=>(i+1)+'. '+q).join('\n');
   const questions=`<section class="pack"><h4>${esc(t('pkQH'))}</h4><p class="hint">${esc(t('pkQLead'))}</p><ol class="qs">${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
 <div class="row"><button type="button" class="btn small" data-action="sl-copy" data-id="${key}">${esc(t('pkCopy'))}</button><a class="btn small ghost" href="${groupHash(h,'brief')}">${esc(t('pkBrief'))}</a></div></section>`;
-  return `<div class="packs"><p class="nextstep"><span>${esc(t('pkLead'))}</span></p><p class="hint joint">${esc(t('pkJoint'))}</p>${cost}${questions}${emailCard(sl,x,'offer')}</div>`;
+  return `<div class="packs"><p class="nextstep"><span>${esc(t('pkLead'))}</span></p>${h.purpose==='let'?'':`<p class="hint joint">${esc(t('pkJoint'))}</p>`}${cost}${questions}${emailCard(sl,x,'offer')}</div>`;
 }
 function lawyerQuestions(h,ids,shares){
   const split=shares?listAnd(shares.map(s=>dn(s.id)+' '+num(Math.round(s.share*100))+' %')):'';
   const rooms=h.rooms&&h.rooms.length?listAnd(h.rooms.filter(r=>ids.indexOf(r.id)>=0).map(r=>dn(r.id)+' '+r.rooms)):'';
-  if(h.purpose==='let')return [t('lq_shares',ids.length,split),t('lq_money'),t('lq_mortgage'),t('lq_costs'),t('lq_letKind'),t('lq_letRent'),t('lq_letManage'),t('lq_letTax'),t('lq_decide'),t('lq_leave'),t('lq_life'),t('lq_end')];
+  if(h.purpose==='let')return [t('lq_shares',ids.length,split),t('lq_money'),t('lq_mortgage'),t('lq_costs'),t('lq_letKind'),t('lq_letRent'),t('lq_letManage'),t('lq_letCover'),t('lq_letTax'),t('lq_decide'),t('lq_leave'),t('lq_life'),t('lq_end')];
   return [t('lq_shares',ids.length,split),t('lq_money'),t('lq_mortgage'),t('lq_costs'),t('lq_rooms',rooms),t('lq_decide'),t('lq_leave'),t('lq_life'),t('lq_end')];
 }
 function emailCard(sl,x,kind){
@@ -1886,6 +1939,7 @@ app.addEventListener('change',e=>{
   const el=e.target;
   if(el.getAttribute('data-hf')==='sort'&&S.hf){S.hf.sort=el.value;S.hf.show=12;updateHomes();return;}
   if(el.getAttribute('data-mf')==='sort'){mfState().sort=el.value;updateMatches();return;}
+  if(el.hasAttribute('data-le')){const v=parseFloat(String(el.value).replace(',','.'));const o=letIn(el.getAttribute('data-id')),k=el.getAttribute('data-le');if(isNaN(v)||v<0)delete o[k];else o[k]=Math.min(v,k==='ltv'?100:(k==='rate'?20:1e8));rerender();return;}
   if(el.hasAttribute('data-size')){
     const vals={};app.querySelectorAll('input[data-size]').forEach(x=>{vals[x.getAttribute('data-size')]=parseInt(x.value,10);});
     if(isNaN(vals.min)||isNaN(vals.max)||!S.home)return;
@@ -1984,6 +2038,7 @@ document.addEventListener('click',async e=>{
     case 'sl-vote':{const v=el.getAttribute('data-v'),cid=+id;if(v==='yes')slVote(cid,'yes');else{S.slPick={cid:cid,choice:v};rerender();const f=app.querySelector('#cand-'+cid+' .reasons .chipbtn');if(f)f.focus();}break;}
     case 'sl-reason':slVote(+id,el.getAttribute('data-c'),el.getAttribute('data-v'));break;
     case 'sl-split':S.slSplit=el.getAttribute('data-v');rerender();break;
+    case 'let-fund':S.letFund=el.getAttribute('data-v');rerender();break;
     case 'sl-copy':try{await navigator.clipboard.writeText(COPY[id]||'');toast(t('tCopied'));}catch(err){toast(t('tCopyFailed'));}break;
     case 'more-homes':if(S.hf){S.hf.show+=12;updateHomes();}break;
     case 'bin':if(S.hf){S.hf.pmin=+el.getAttribute('data-lo');S.hf.pmax=+el.getAttribute('data-hi');const[plo,phi]=priceBounds(homesAll());if(S.hf.pmin<=plo)S.hf.pmin=null;if(S.hf.pmax>=phi)S.hf.pmax=null;S.hf.show=12;rerenderHomes();}break;
