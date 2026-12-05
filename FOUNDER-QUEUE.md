@@ -4,7 +4,7 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
-### F-062 · Put "renting out first" on the test slot, then live · by 2026-12-08
+### F-062 · Put "renting out first" on the test slot, then live · by 2026-12-08 · PARTLY ANSWERED 2026-12-05: Sam in Claude Code: "push" (push `main`, which deploys to the test slot only). Production still needs his "deploy to production"
 **Why:** B-114 is built and tested locally (132 .NET tests, browser test 128 of 128): the front page and sign-up lead with renting out, and each home a letting group sees shows an estimated rent and what each owner puts in and has left each month, with cash or a mortgage. Screenshots were shown in Claude Code. It changes public wording on the front page.
 **Ask:** say "push" to put it on the test slot (https://compicasa-test.azurewebsites.net, made-up people) and look there; then "deploy to production" when you're happy.
 **Recommendation:** push now; production after you've tried it on your phone.
