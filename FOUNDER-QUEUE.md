@@ -4,6 +4,12 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-063 · Glass bottom bars in the app? · by 2026-12-15
+**Why:** Sam asked on 2026-12-08 whether the bottom buttons could be iOS-style native glass. A website can't use Apple's own controls, but CSS gets close; the mockup is `prototype/glass-bar-mockup.html` (B-116).
+**Options:** A. build the CSS glass version for all phones; B. keep today's bars; C. Apple's real tab bar, which needs an App Store app (B-032, planned only once there are real users).
+**Recommendation:** A, then C only if a store app happens anyway.
+**If no answer:** the app stays as it is.
+
 ### F-062 · Put "renting out first" on the test slot, then live · by 2026-12-08 · PARTLY ANSWERED 2026-12-05: Sam in Claude Code: "push" (push `main`, which deploys to the test slot only). Production still needs his "deploy to production"
 **Why:** B-114 is built and tested locally (132 .NET tests, browser test 128 of 128): the front page and sign-up lead with renting out, and each home a letting group sees shows an estimated rent and what each owner puts in and has left each month, with cash or a mortgage. Screenshots were shown in Claude Code. It changes public wording on the front page.
 **Ask:** say "push" to put it on the test slot (https://compicasa-test.azurewebsites.net, made-up people) and look there; then "deploy to production" when you're happy.

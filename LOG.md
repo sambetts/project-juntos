@@ -2,6 +2,23 @@
 
 Newest first. Add an entry at the end of every session (`templates/session-handoff.md`). Don't edit old entries; correct them in a new one.
 
+## 2026-12-08 · Session 43: glass bottom bars, a mockup
+**Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; Product and Builder for the mockup
+**Mode:** Build (D-023) · **Copy used:** canonical repository (D-022), `main`
+**Started from:** STATE.md "Last updated 2026-12-05 after Session 42". Sam: could the bottom buttons be iOS-style native glass controls; possible to mock up?
+**Goals:** 1. Say whether it's possible. 2. A mockup to compare with today's bars (B-116).
+**Needs Sam:** F-063 (build the glass bars in the app?).
+**Did**
+- `prototype/glass-bar-mockup.html`: today's tab bar and Back / Next bar beside a glass version; light and dark, Spanish and English, one version at a time on a phone. Made-up homes, no server.
+- B-116 and F-063 added; STATE.md updated. No app files touched.
+
+**Decided:** nothing.
+**Approvals used:** none.
+**Learned:** Apple's own glass isn't open to websites: a private CSS property is reported not to work in Safari (Reported, https://peerlist.io/saxenashikhil/articles/heres-the-scoop-from-alastairs-article-on-apples-hidden-css-). An app wrapped with Capacitor can have the real tab bar on iOS 26 and later through a plugin (Reported, https://capgo.app/docs/plugins/native-navigation/). In the mockup, small orange labels were hard to read over bright photos, so only the selected icon is orange. Not checked: Safari on a real iPhone, or measured contrast.
+**Open or blocked:** B-116 waits on F-063; F-062 (renting out first, to production) still open.
+**Saved and checked:** `git diff` compared with what was written; the mockup checked in the built-in browser (Chromium) at 1100 px and 375 px: no console errors, no clipped labels. LOG.md saved last; its check and the commit are confirmed in the closing report.
+**Next session should start with:** 1. F-063 if answered (build B-116). 2. F-062 if answered (renting out first, to production).
+
 ## 2026-12-05 · Session 42: buying to let out instead of living together?
 **Who:** Sam with Claude Code (Claude Opus 5.5), as Chief of Staff; Research with Finance and Legal & Compliance for the note; the CEO for the critique
 **Mode:** Build (D-023) · **Copy used:** canonical repository (D-022), `main`
