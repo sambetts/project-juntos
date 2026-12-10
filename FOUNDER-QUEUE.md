@@ -4,6 +4,12 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-065 · The repository is public on GitHub: make it private again? · by 2026-12-11
+**Why:** While opening pull request #1 on 2026-12-10, GitHub showed `project-juntos` as public (`gh repo view`: PUBLIC). README.md, AGENTS.md and D-022 say it's private, and only you change that. Anyone can read the strategy, research, decisions and this queue, including notes about your job (R-008, D-025). GitHub's event list shows no switch to public since 2026-11-22, so it may have been public from the start (not confirmed).
+**Options:** A. make it private (Settings › General › Danger Zone › Change visibility); B. keep it public on purpose, and we update README.md, AGENTS.md and D-022.
+**Recommendation:** A, today. Deploys carry on: Actions used about 92 minutes in the last 30 days, against 2,000 free minutes a month for private repositories on GitHub Free (Reported).
+**If no answer:** it stays public.
+
 ### F-064 · Review the new front page and merge its pull request · by 2026-12-14
 **Why:** On 2026-12-10 Sam asked for a front page that says what the app is and why it's different, with an intro animation, "Make people want to sign-up. New PR into main" (B-117, D-067). It's built and tested (browser test 136 of 136) in pull request #1 from `session-44-landing`, with screenshots. It changes public wording and shows three official figures with their sources. His words covered building it and opening the pull request, not merging or deploying.
 **Ask:** look at the pull request and merge it when you're happy (that deploys the test slot only, https://compicasa-test.azurewebsites.net); look at it on your phone, signed out; then say "deploy to production". Production gets everything on `main`, so that also puts "renting out first" live (F-062).
