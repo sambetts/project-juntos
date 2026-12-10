@@ -4,6 +4,12 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-064 · Review the new front page and merge its pull request · by 2026-12-14
+**Why:** On 2026-12-10 Sam asked for a front page that says what the app is and why it's different, with an intro animation, "Make people want to sign-up. New PR into main" (B-117, D-067). It's built and tested (browser test 136 of 136) in pull request #1 from `session-44-landing`, with screenshots. It changes public wording and shows three official figures with their sources. His words covered building it and opening the pull request, not merging or deploying.
+**Ask:** look at the pull request and merge it when you're happy (that deploys the test slot only, https://compicasa-test.azurewebsites.net); look at it on your phone, signed out; then say "deploy to production". Production gets everything on `main`, so that also puts "renting out first" live (F-062).
+**Recommendation:** merge, check on your phone, then deploy to production.
+**If no answer:** nothing changes on either site.
+
 ### F-063 · Glass bottom bars in the app? · by 2026-12-15
 **Why:** Sam asked on 2026-12-08 whether the bottom buttons could be iOS-style native glass. A website can't use Apple's own controls, but CSS gets close; the mockup is `prototype/glass-bar-mockup.html` (B-116).
 **Options:** A. build the CSS glass version for all phones; B. keep today's bars; C. Apple's real tab bar, which needs an App Store app (B-032, planned only once there are real users).

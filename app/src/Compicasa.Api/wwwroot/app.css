@@ -862,3 +862,207 @@ footer.note details p{margin-block-start:6px;max-inline-size:80ch}
 table.costs.le th[scope=row]{white-space:normal}
 table.costs.le tr.sub th,table.costs.le tr.sub td{border-block-end-width:2px}
 table.costs.le tr.tot th,table.costs.le tr.tot td{font-size:15px;background:var(--surface-2)}
+
+/* 17. Session 44 (B-117, D-067): the front page made to sell the idea. The hook beside the intro film (intro.js), the
+   problem in figures, two ways to use it, how it works beside the story, why it's different, the sign-up band and a
+   sticky sign-up bar. intro.js adds .fx and then .in as each section scrolls into view; without script, or with reduced
+   motion, everything simply shows. The film's stage is dark in both themes. */
+:root{--l-g1:#b3370e;--l-g2:#c2255c;--l-g3:#6a3fc6;--l-vi:#6a3fc6;--l-vi-bg:#efe9fb;--l-glow-a:rgba(255,122,69,.2);--l-glow-b:rgba(15,118,110,.14);--l-dots:#d5dbe6;
+  --l-night:radial-gradient(110% 80% at 15% 0%,#2e3274 0%,transparent 58%),radial-gradient(90% 70% at 100% 100%,#5c2445 0%,transparent 60%),linear-gradient(160deg,#151c36,#0b1020)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--l-g1:#ff7a45;--l-g2:#ff6b9a;--l-g3:#b69cf5;--l-vi:#b69cf5;--l-vi-bg:#2a2340;--l-glow-a:rgba(255,122,69,.13);--l-glow-b:rgba(79,209,197,.09);--l-dots:#232d3d}
+}
+:root[data-theme="dark"]{--l-g1:#ff7a45;--l-g2:#ff6b9a;--l-g3:#b69cf5;--l-vi:#b69cf5;--l-vi-bg:#2a2340;--l-glow-a:rgba(255,122,69,.13);--l-glow-b:rgba(79,209,197,.09);--l-dots:#232d3d}
+.landing{gap:clamp(64px,9vw,112px);padding-block:4px 32px}
+.lkick{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand)}
+.lsec h2{font-size:clamp(27px,3.8vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;max-inline-size:24ch;text-wrap:balance}
+.lsec>.lead,.lhow-copy>.lead{font-size:17px;line-height:1.6;color:var(--ink-2);max-inline-size:60ch;margin:0}
+.lico{flex:none;display:grid;place-items:center;inline-size:48px;block-size:48px;border-radius:14px;background:var(--brand-soft);color:var(--brand)}
+.lico .ico{inline-size:26px;block-size:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* The hero: a soft glow and a dot grid behind; on wide screens the film sits beside the words */
+.lhero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"top fig" "rest fig";gap:0 56px;align-items:start;align-content:center;padding-block:clamp(16px,3.5vw,44px) 8px}
+.lhero::before{content:"";position:absolute;z-index:-1;inset:-32px 0 -24px;pointer-events:none;background:radial-gradient(closest-side at 26% 34%,var(--l-glow-a),transparent),radial-gradient(closest-side at 80% 60%,var(--l-glow-b),transparent)}
+.lhero::after{content:"";position:absolute;z-index:-1;inset:-32px 0 -24px;pointer-events:none;background-image:radial-gradient(var(--l-dots) 1.1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side at 34% 42%,#000 25%,transparent);mask-image:radial-gradient(closest-side at 34% 42%,#000 25%,transparent)}
+.lhero-top{grid-area:top;align-self:end}
+.lhero-rest{grid-area:rest;align-self:start}
+.lhero-fig{grid-area:fig;align-self:center;position:relative;min-inline-size:0}
+.lhero-fig::before{content:"";position:absolute;z-index:-1;inset:12% 4% -2%;border-radius:40px;background:radial-gradient(closest-side,rgba(255,122,69,.4),rgba(122,79,214,.18) 60%,transparent);filter:blur(28px);pointer-events:none}
+.leyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;padding:7px 15px 7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.ldot{flex:none;inline-size:8px;block-size:8px;border-radius:50%;background:var(--good)}
+.lhero h2{font-size:clamp(38px,6vw,66px);line-height:1;letter-spacing:-.04em;margin:0 0 22px;max-inline-size:none;text-wrap:balance}
+.lhero .lq{display:block;font-size:.5em;line-height:1.2;letter-spacing:-.025em;margin-block-end:.3em;color:var(--text)}
+.lgrad{display:block;color:var(--l-g1)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .lgrad{background:linear-gradient(95deg,var(--l-g1) 5%,var(--l-g2) 55%,var(--l-g3) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-block-end:.06em}
+}
+@media (forced-colors:active){.lgrad{background:none;color:CanvasText}}
+.lhero .lead{font-size:18px;line-height:1.6;color:var(--ink-2);max-inline-size:50ch;margin:0 0 26px}
+.lctas{gap:12px}
+.lctas .btn{min-block-size:50px;padding:12px 22px;font-size:16px;border-radius:14px}
+.btn.lbig,.lstick .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn.lbig{box-shadow:0 14px 28px -12px var(--brand);transition:transform .2s ease,box-shadow .2s ease}
+.btn.lbig .ico,.lstick .btn .ico{flex:none;inline-size:20px;block-size:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.btn.lghost{background:var(--surface)}
+@media (hover:hover){.btn.lbig:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px var(--brand)}.btn.lbig:hover .ico,.lstick .btn:hover .ico{transform:translateX(3px)}}
+.lperks{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;font-size:14.5px;font-weight:650;color:var(--ink-2)}
+.lperks li{display:inline-flex;align-items:center;gap:7px}
+.lperks .ico{flex:none;inline-size:18px;block-size:18px;fill:none;stroke:var(--good);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lhero .lnote{margin-block-start:16px}
+.linv{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.linv a{color:var(--brand);font-weight:700}
+
+/* The intro film: a dark stage with its own controls (intro.js builds the inside) */
+.intro{position:relative;margin:0;border-radius:28px;padding:12px 12px 6px;background:var(--l-night);color:#f5f7fb;box-shadow:0 34px 70px -30px rgba(16,24,40,.6),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.intro .in-stage{position:relative}
+.intro .in-svg{display:block;inline-size:100%;block-size:auto}
+.intro .in-ctl{display:flex;align-items:center;gap:10px;padding:4px 2px 2px}
+.intro .in-play{appearance:none;flex:none;display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .2s ease}
+.intro .in-play:hover{background:rgba(255,255,255,.18)}
+.intro .in-play:focus-visible,.intro .in-seg:focus-visible{outline:3px solid #7be0d6;outline-offset:2px}
+.intro .in-ico{display:block;inline-size:20px;block-size:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.intro .in-ico.in-fill{fill:currentColor;stroke:none}
+.intro .in-i-pause,.intro .in-i-replay{display:none}
+.intro.is-playing .in-i-play,.intro.is-done .in-i-play{display:none}
+.intro.is-playing .in-i-pause,.intro.is-done .in-i-replay{display:block}
+.intro .in-segs{flex:1;display:flex;gap:4px;min-inline-size:0}
+.intro .in-seg{appearance:none;flex:1;min-inline-size:0;block-size:44px;padding:0 2px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;align-items:center}
+.intro .in-seg i{display:block;block-size:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;transition:background .2s ease}
+.intro .in-seg:hover i,.intro .in-seg[aria-current="step"] i{background:rgba(255,255,255,.34)}
+.intro .in-seg b{display:block;block-size:100%;background:linear-gradient(90deg,#ffc46b,#ff8a5c);transform-origin:left center;transform:scaleX(0)}
+@media (forced-colors:active){.intro{border:1px solid CanvasText}.intro .in-seg i{background:GrayText}.intro .in-seg b{background:Highlight}}
+
+/* The problem, in three figures with their sources */
+.lstats{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lstat{position:relative;display:flex;flex-direction:column;padding:26px 22px 20px;border-radius:22px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.lstat::before{content:"";position:absolute;inset:0 0 auto;block-size:4px;background:linear-gradient(90deg,var(--l-g1),var(--l-g2),var(--l-g3))}
+.lstat p{margin:0}
+.lstat .lstat-n{margin-block-end:10px;font-size:clamp(42px,5.2vw,58px);font-weight:800;line-height:1;letter-spacing:-.045em;color:var(--text);white-space:nowrap}
+.lstat-n small{font-size:.4em;font-weight:800;letter-spacing:-.01em;color:var(--muted)}
+.lstat .lstat-t{color:var(--ink-2);font-size:15px;line-height:1.5}
+.lstat .lsrc{margin-block-start:auto;padding-block-start:14px;font-size:12.5px;color:var(--muted)}
+.lsrc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lpunch{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:18px 22px;border-radius:18px;background:var(--good-bg);color:var(--good);font-weight:700;font-size:17px;line-height:1.45}
+.lpunch .ico{flex:none;inline-size:24px;block-size:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* Two ways to use it: renting out first, with a gradient edge (D-066) */
+.lways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block-start:28px}
+.lway{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:24px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.lway-let{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--l-g1),var(--l-g2) 55%,var(--l-g3)) border-box}
+.lway:not(.lway-let) .lico{background:var(--teal-soft);color:var(--teal)}
+.lway-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-block-end:4px}
+.lbadge{padding:5px 12px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:12.5px;font-weight:800}
+.lway h3{margin:0;font-size:23px;letter-spacing:-.02em}
+.lway p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.lchips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0}
+.lchips li{padding:6px 12px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:650;color:var(--ink-2)}
+
+/* How it works: the steps as a timeline beside the story */
+.lhow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
+.lhow.lhow-solo{grid-template-columns:minmax(0,1fr)}
+.lhow .lsteps{grid-template-columns:minmax(0,1fr);gap:0;margin-block-start:26px}
+.lhow .lsteps li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:16px;padding:0 0 24px;border:0;border-radius:0;background:none}
+.lhow .lsteps li::before{grid-row:1/span 2;margin:0;inline-size:42px;block-size:42px;background:var(--brand);color:var(--brand-ink);font-size:16px;box-shadow:0 10px 20px -10px var(--brand)}
+.lhow .lsteps li::after{content:"";position:absolute;inset-inline-start:20px;inset-block:48px 6px;inline-size:2px;border-radius:1px;background:linear-gradient(var(--border),transparent)}
+.lhow .lsteps li:last-child{padding-block-end:0}
+.lhow .lsteps li:last-child::after{display:none}
+.lhow .lsteps h3{margin:9px 0 5px;font-size:17.5px}
+.lhow .lsteps p{font-size:14.5px;line-height:1.55}
+.lhow>.story{position:sticky;inset-block-start:88px}
+
+/* Why it's different: a bento of eight cards */
+.ldiff{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ldc{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.ldc-1,.ldc-2,.ldc-7,.ldc-8{grid-column:span 2}
+.ldc-1{background:linear-gradient(140deg,var(--hero-a),var(--surface) 65%)}
+.ldc-2{background:linear-gradient(140deg,var(--hero-b),var(--surface) 65%)}
+.ldc h3{margin:8px 0 0;font-size:18px;letter-spacing:-.015em}
+.ldc p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.ldc:nth-child(4n+2) .lico{background:var(--teal-soft);color:var(--teal)}
+.ldc:nth-child(4n+3) .lico{background:var(--l-vi-bg);color:var(--l-vi)}
+.ldc:nth-child(4n) .lico{background:var(--good-bg);color:var(--good)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lway,.ldc,.lstat{transition:transform .25s ease,box-shadow .25s ease}
+  .lway:hover,.ldc:hover,.lstat:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(16,24,40,.38)}
+}
+
+/* What we aren't, and questions */
+.ltrust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px 48px;align-items:start}
+.ltrust>.lkick{grid-column:1/-1;margin:0}
+.ltrust .lnot{order:0}
+.ltrust .lnot ul{margin:14px 0 0}
+.ltrust .lfaq h2{margin-block-end:14px}
+.ltrust .faq summary{cursor:pointer;padding-block:4px}
+
+/* The sign-up band: dark like the film, the form beside it */
+.ljoin{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(22px,4.5vw,52px);border-radius:32px;background:var(--l-night);color:#f5f7fb;box-shadow:0 34px 70px -34px rgba(16,24,40,.6)}
+.ljoin .lkick{color:#ffb38a}
+.ljoin-copy h2{font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px;color:#fff;text-wrap:balance}
+.ljoin-copy .lead{color:#c9d2e6;font-size:17px;line-height:1.6;margin:0 0 22px;max-inline-size:46ch}
+.ljlist{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:j}
+.ljlist li{counter-increment:j;display:flex;align-items:center;gap:12px;font-weight:650;font-size:16px}
+.ljlist li::before{content:counter(j);flex:none;display:grid;place-items:center;inline-size:32px;block-size:32px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);font-weight:800;font-size:14px}
+.ljoin .linv{margin-block-start:18px;color:#c9d2e6}
+.ljoin .linv a{color:#ffb38a}
+.ljoin .auth{order:2;color:var(--text);border-color:transparent;box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
+.ljoin :focus-visible{outline-color:#7be0d6}
+.ljoin .auth :focus-visible{outline-color:var(--teal)}
+
+/* The sticky sign-up bar: full width on phones, a floating pill on wide screens */
+.lstick{position:fixed;z-index:8;inset-inline:0;inset-block-end:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-block-start:1px solid var(--border);box-shadow:0 -10px 28px rgba(16,24,40,.12);transform:translateY(115%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.lstick{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.lstick.on{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
+.lstick p{margin:0;font-weight:700;font-size:14.5px;min-inline-size:0}
+.lstick .btn{flex:none;min-block-size:44px;padding-inline:18px;border-radius:12px}
+@media (min-width:721px){.lstick{inset-inline:auto 24px;inset-block-end:24px;border:1px solid var(--border);border-radius:999px;padding:8px 8px 8px 22px;gap:18px}.lstick .btn{border-radius:999px}}
+@media print{.lstick{display:none}.intro .in-ctl{display:none}}
+
+/* Motion: the hero rises in once; sections and their cards rise as they come into view. Hidden states carry no transition,
+   so a re-render never fades anything out; a section that takes keyboard focus shows at once. */
+@media (prefers-reduced-motion:no-preference){
+  .landing.l-enter .lhero-top{animation:l-up .8s cubic-bezier(.2,.7,.2,1) both}
+  .landing.l-enter .lhero-rest{animation:l-up .8s .14s cubic-bezier(.2,.7,.2,1) both}
+  .landing.l-enter .lhero-fig{animation:l-pop 1s .22s cubic-bezier(.2,.7,.2,1) both}
+  .landing.l-enter .ldot{animation:l-ping 1.8s .9s ease-out 2}
+  .landing.fx [data-rv]:not(.in):not(:focus-within){opacity:0;transform:translateY(28px)}
+  .landing.fx [data-rv].in{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .landing.fx [data-rv]:not(.in):not(:focus-within) .lst{opacity:0;transform:translateY(22px)}
+  .landing.fx [data-rv].in .lst{transition:opacity .7s ease var(--d,.1s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,.1s)}
+  .landing.fx .lst:nth-child(2){--d:.18s}.landing.fx .lst:nth-child(3){--d:.26s}.landing.fx .lst:nth-child(4){--d:.34s}
+  .landing.fx .lst:nth-child(5){--d:.42s}.landing.fx .lst:nth-child(6){--d:.5s}.landing.fx .lst:nth-child(7){--d:.58s}.landing.fx .lst:nth-child(8){--d:.66s}
+  .landing.fx .lpunch.lst{--d:.5s}
+}
+@keyframes l-up{from{opacity:0;transform:translateY(18px)}}
+@keyframes l-pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes l-ping{0%{box-shadow:0 0 0 0 rgba(24,121,78,.5)}80%,100%{box-shadow:0 0 0 9px rgba(24,121,78,0)}}
+
+@media (max-width:860px){
+  .lhero{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "fig" "rest";gap:24px;padding-block-start:8px}
+  .lhero-top,.lhero-rest{align-self:auto}
+  .lhero h2{margin-block-end:0}
+  .lhow,.ltrust,.ljoin{grid-template-columns:minmax(0,1fr)}
+  .lhow>.story{position:static}
+  .ltrust{gap:12px}
+  .ltrust .lfaq{margin-block-start:20px}
+  .ldiff{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ldc-1,.ldc-2,.ldc-7,.ldc-8{grid-column:auto}
+}
+@media (max-width:720px){
+  .lstats,.lways{grid-template-columns:minmax(0,1fr)}
+  .lstat{padding:22px 20px 18px}
+}
+@media (max-width:520px){
+  .landing{gap:64px}
+  .lhero h2{font-size:clamp(34px,10vw,42px)}
+  .lhero .lq{font-size:.56em}
+  .lhero .lead{font-size:16.5px}
+  .lctas .btn{flex:1 1 auto}
+  .intro{border-radius:22px;padding:8px 8px 4px}
+  .ldiff{grid-template-columns:minmax(0,1fr)}
+  .ldc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start;padding:18px}
+  .ldc .lico{grid-row:1/span 2;inline-size:44px;block-size:44px;border-radius:12px}
+  .ldc h3{margin:1px 0 0}
+  .lway{padding:22px}
+  .ljoin{border-radius:24px;padding:22px 16px}
+  .lstick p{font-size:13.5px}
+}
