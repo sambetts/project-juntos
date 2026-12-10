@@ -11,7 +11,7 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 **If no answer:** it stays public.
 
 ### F-064 · Review the new front page and merge its pull request · by 2026-12-14
-**Why:** On 2026-12-10 Sam asked for a front page that says what the app is and why it's different, with an intro animation, "Make people want to sign-up. New PR into main" (B-117, D-067). It's built and tested (browser test 136 of 136) in pull request #1 from `session-44-landing`, with screenshots. It changes public wording and shows three official figures with their sources. His words covered building it and opening the pull request, not merging or deploying.
+**Why:** On 2026-12-10 Sam asked for a front page that says what the app is and why it's different, with an intro animation, "Make people want to sign-up. New PR into main" (B-117, D-067). It's built and tested (browser test 136 of 136) in pull request #1 from `session-44-landing`, with screenshots. It changes public wording and shows three official figures with their sources. His words covered building it and opening the pull request, not merging or deploying. It also fixes the .NET tests, which have failed since 2026-12-06 because of a fixed date in the test set-up (B-118). Until it's merged, every App run on `main` stops at the tests and deploys nothing, including a "deploy to production" for F-062.
 **Ask:** look at the pull request and merge it when you're happy (that deploys the test slot only, https://compicasa-test.azurewebsites.net); look at it on your phone, signed out; then say "deploy to production". Production gets everything on `main`, so that also puts "renting out first" live (F-062).
 **Recommendation:** merge, check on your phone, then deploy to production.
 **If no answer:** nothing changes on either site.
@@ -27,6 +27,7 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 **Ask:** say "push" to put it on the test slot (https://compicasa-test.azurewebsites.net, made-up people) and look there; then "deploy to production" when you're happy.
 **Recommendation:** push now; production after you've tried it on your phone.
 **If no answer:** it stays local; nothing changes on either site.
+**Note (2026-12-10, Session 44):** since 2026-12-06 the .NET tests fail on `main` because of a fixed date in the test set-up, and a "deploy to production" runs them first, so it would stop there and deploy nothing. The fix is in pull request #1 (B-118, F-064): merge that first.
 
 ### F-061 · Refocus on buying to let out (or renting together)? · by 2026-12-12 · CLOSED 2026-12-05: Sam in Claude Code: "Go with B and lets see what it looks like." (D-066). Covers building B-114 and showing it to him; not a push, deploy or change to the money-matching rule
 **Context (Sam, 2026-12-05, in Claude Code):** "I think we should reorientate this app. The problem of people being co-liable for a mortgage is too great a risk for living with someone you don't know. On the other hand, sharing a mortgage to rent out is a lot less risky. So we should rejig the focus. It's to buy a house to rent, or find a house to rent with others… People could if they really wanted also live with each other but that shouldn't be the focus." He asked for research and critiques first; not yet a decision.
