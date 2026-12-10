@@ -14,7 +14,7 @@ Newest first. Add an entry at the end of every session (`templates/session-hando
 - The first figure now uses INE's house price index for Q3 2026 (+11.9%, published 2026-12-04), which had replaced Q2's 12.2% by the time of checking.
 - Corrected a claim: step 1 of "How it works" said we never ask about age (since Session 33), and so did my first draft of the "Fair matching" card, but sign-up asks people to confirm they're 18 or over. Step 1 now names origin and religion; the card says matching never uses protected traits such as age, origin or religion, as the footnote does.
 - The sign-up bar works from live positions on scroll and resize, and shows until the opening's buttons are wholly on screen: on an English phone «Create my account» was cut off at the bottom of the first screen while the bar stayed hidden.
-- `app/tests/e2e/e2e.mjs`: 8 new checks (the film's pause, part buttons, language switch and reduced motion; six sections and the bar at the top; the figures' screen-reader numbers; no sideways scrolling; the bar opens sign-up).
+- `app/tests/e2e/e2e.mjs`: 8 new checks (the film's pause, part buttons, language switch and reduced motion; six sections and the bar at the top; the figures' screen-reader numbers; no sideways scrolling; the bar opens sign-up). `app/README.md` now counts 136 checks and names them.
 - Records: D-067, F-064, F-065, B-117 (doing, waiting on F-064), STATE.md.
 
 **Decided:** D-067 (the front page rebuilt with an intro film; covers building it, pushing the branch and the pull request, not merging or deploying).
