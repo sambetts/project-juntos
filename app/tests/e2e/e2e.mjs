@@ -176,6 +176,52 @@ async function submitAndExpect(re, label) {
   ok(await js(`(s=>s.t===s.end&&!s.playing)(Story.state())`), 'story: with reduced motion it shows the finished home, still');
   await send('Emulation.setEmulatedMedia', { features: [] });
 }
+// The front page's intro film and sections (B-117, D-067): the film plays at the top, pauses, jumps to a part, keeps its
+// place across a language switch and shows its last frame still with reduced motion. Each section rises into view, the
+// figures end on the numbers screen readers get, and the sign-up bar shows once the hero's buttons have gone, takes you to
+// the form and hides over it.
+{
+  await size(390, 844, true);
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await send('Page.navigate', { url: 'about:blank' });
+  await send('Page.navigate', { url: base + '/' });
+  await until(`!!document.querySelector('#intro .in-svg')`, 'intro renders at the top of the front page');
+  await until(`Intro.state().playing&&Intro.state().t>.3`, 'intro plays at the top of the page');
+  await shot('phone-0-front-page');
+  const playLabel = () => js(`document.querySelector('#intro .in-play').getAttribute('aria-label')`);
+  const before = await playLabel();
+  await click('#intro .in-play');
+  ok(!(await js('Intro.state().playing')) && (await playLabel()) !== before, 'intro: the play button pauses and relabels');
+  await click('#intro [data-in-seg="3"]');
+  ok(await js(`(s=>s.playing&&s.t>=s.beats[3]&&s.t<s.beats[4])(Intro.state())&&document.querySelector('#intro [data-in-seg="3"]').getAttribute('aria-current')==='step'`), 'intro: part 4 jumps there and plays');
+  await js('Intro.pause();Intro.seek(12);1');
+  await click('#menu-btn');
+  await click('#menu [data-action="lang"][data-id="en"]');
+  await until(`document.documentElement.lang==='en'&&!!document.querySelector('#intro .in-svg')`, 'intro: switch to English');
+  ok(await js(`Math.abs(Intro.state().t-12)<.01&&document.querySelector('#intro [data-in-seg="3"]').getAttribute('aria-label')==='Part 4: The plan and the exit'`), 'intro: a language switch keeps its place and translates');
+  if (await js(`document.getElementById('menu').hidden`)) await click('#menu-btn');
+  await click('#menu [data-action="lang"][data-id="es"]');
+  await until(`document.documentElement.lang==='es'&&!!document.querySelector('#intro .in-svg')`, 'intro: back to Spanish');
+  ok(await js(`document.querySelectorAll('.landing [data-rv]').length===6&&document.querySelector('.lstick').classList.contains('on')===(document.querySelector('.lhero .lctas').getBoundingClientRect().bottom>innerHeight)`), 'front page: six sections; at the top, the sign-up bar shows only if the hero buttons are not wholly on the first screen');
+  await js(`document.querySelector('.lhero .lctas').scrollIntoView({block:'center'});1`);
+  await until(`!document.querySelector('.lstick').classList.contains('on')`, 'front page: no sign-up bar while the hero buttons show');
+  await js(`document.querySelector('[data-rv="prob"]').scrollIntoView();1`);
+  await until(`document.querySelector('[data-rv="prob"]').classList.contains('in')`, 'front page: a section rises into view');
+  await until(`document.querySelector('.lstick').classList.contains('on')`, 'front page: the sign-up bar shows once the hero buttons have gone');
+  await sleep(1600);
+  ok(await js(`(l=>l.length===3&&l.every(p=>p.querySelector('[aria-hidden]').textContent===p.querySelector('.sr').textContent))([...document.querySelectorAll('.lstat-n')])`), 'front page: the figures end on the numbers screen readers get');
+  ok(await js(`document.documentElement.scrollWidth <= window.innerWidth + 1`), 'front page: no sideways scrolling');
+  await click('.lstick [data-action="land-auth"]');
+  await until(`!document.querySelector('.lstick').classList.contains('on')&&document.getElementById('auth-card').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'`, 'front page: the sign-up bar takes you to the form, and hides over it');
+  ok(await js(`document.querySelector('[data-action="auth-mode"][data-id="signup"]').getAttribute('aria-selected')==='true'`), 'front page: the sign-up bar opens sign-up, not sign-in');
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await send('Page.navigate', { url: 'about:blank' });
+  await send('Page.navigate', { url: base + '/' });
+  await until(`!!document.querySelector('#intro .in-svg')`, 'intro renders with reduced motion');
+  await sleep(600);
+  ok(await js(`(s=>s.t===s.end&&!s.playing)(Intro.state())&&getComputedStyle(document.querySelector('[data-rv="join"]')).opacity==='1'`), 'intro: with reduced motion it shows its last frame, still, and every section shows at once');
+  await send('Emulation.setEmulatedMedia', { features: [] });
+}
 
 for (const [w, h, mobile, tag] of [[390, 844, true, 'phone'], [1280, 900, false, 'desktop']]) {
   await size(w, h, mobile);

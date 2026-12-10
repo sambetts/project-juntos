@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Glass bar mockup</title>
+<!-- B-116: today's bottom bars beside an iOS-style glass version. Made-up homes; nothing here talks to a server.
+     Colours, icons and labels are copied from app/src/Compicasa.Api/wwwroot (2026-12-08).
+     The glass uses only backdrop-filter, gradients and shadows, which Safari supports: no SVG refraction, which only Chromium draws. -->
+<style>
+:root{
+  --bg:#f5f6fa;--surface:#fff;--surface-2:#eef1f7;--text:#1b2230;--muted:#5b6476;--border:#dfe4ee;
+  --brand:#b3370e;--brand-ink:#fff;
+  --glass:rgba(255,255,255,.74);--glass-solid:#fff;--glass-edge:rgba(255,255,255,.85);--glass-line:rgba(16,24,40,.10);
+  --lens:rgba(27,34,48,.09);--glass-shadow:0 10px 30px rgba(16,24,40,.20),0 2px 6px rgba(16,24,40,.10);--tint:rgba(179,55,14,.88);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0e131b;--surface:#161d28;--surface-2:#1e2735;--text:#e8edf4;--muted:#9ba7b9;--border:#2a3546;
+  --brand:#ff7a45;--brand-ink:#1b1209;
+  --glass:rgba(26,34,47,.8);--glass-solid:#1a222f;--glass-edge:rgba(255,255,255,.22);--glass-line:rgba(255,255,255,.10);
+  --lens:rgba(255,255,255,.09);--glass-shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);--tint:rgba(255,122,69,.9);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;block-size:100%}
+body{font-family:var(--font);font-size:15px;line-height:1.45;background:var(--bg);color:var(--text);display:flex;flex-direction:column;block-size:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Mockup controls: not part of the app */
+.controls{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--surface-2);border-block-end:1px solid var(--border)}
+.pick{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:2px}
+.pick button{border:0;background:none;border-radius:7px;padding:5px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.pick button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+
+.stage{flex:1;min-block-size:0;display:flex;justify-content:center;gap:56px;padding:20px}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-block-size:0}
+figcaption{font-weight:700}
+.phone{position:relative;overflow:hidden;inline-size:390px;flex:1;min-block-size:0;max-block-size:800px;background:var(--bg);border:1px solid var(--border);border-radius:44px;box-shadow:0 0 0 8px #10151d,0 20px 50px rgba(0,0,0,.25);--safe:22px}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:22px 16px 120px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll h2{font-size:22px;margin:0 0 2px}
+.lead{margin:0 0 14px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-block-end:14px}
+.photo{block-size:170px;display:block;inline-size:100%}
+.card div{padding:12px 14px}
+.card b{font-size:18px}
+.card p{margin:2px 0 0;color:var(--muted)}
+
+/* Shared */
+.ico{inline-size:22px;block-size:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tab{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;white-space:nowrap}
+.tab[aria-current]{color:var(--brand)}
+.tab[aria-current] .ico{stroke-width:2.2}
+.count{position:absolute;inset-block-start:4px;inset-inline-start:calc(50% + 6px);min-inline-size:18px;padding:0 5px;border-radius:99px;background:var(--brand);color:var(--brand-ink);font-size:11px;line-height:18px;text-align:center}
+.btn{border:1px solid var(--border);background:var(--surface);padding:10px 16px;border-radius:12px;font-weight:600}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.grow{flex:1}
+.bar{position:absolute;z-index:2}
+[hidden]{display:none!important}
+
+/* Today */
+.now .bar{inset-inline:0;inset-block-end:0;background:var(--surface);border-block-start:1px solid var(--border);box-shadow:0 -4px 16px rgba(16,24,40,.06);padding-block-end:var(--safe)}
+.now .tab{color:var(--muted);font-size:11.5px;min-block-size:56px;padding:7px 2px 6px}
+.now .tab[aria-current]{color:var(--brand)}
+.now .tab[aria-current]::before{content:"";position:absolute;inset-block-start:0;inset-inline:28%;block-size:3px;border-radius:0 0 3px 3px;background:var(--brand)}
+.now .acts{display:flex;align-items:center;gap:12px;padding:10px 16px max(10px,var(--safe))}
+
+/* Glass */
+.glass .bar{inset-inline:14px;inset-block-end:max(14px,var(--safe))}
+.g{position:relative;background:var(--glass);border-radius:999px;box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -1px 0 var(--glass-line),0 0 0 .5px var(--glass-line),var(--glass-shadow);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.glass .tabs{padding:4px}
+.glass .tab{font-size:10.5px;min-block-size:54px;padding:6px 0;border-radius:999px;z-index:1;transition:transform .2s}
+/* Only the icon takes the brand colour: small orange labels are hard to read over bright photos */
+.glass .tab[aria-current]{color:var(--text)}
+.glass .tab[aria-current] .ico{color:var(--brand)}
+.glass .tab:active{transform:scale(.94)}
+.lens{position:absolute;inset-block:4px;inset-inline-start:4px;inline-size:calc((100% - 8px)/5);border-radius:999px;background:var(--lens);box-shadow:inset 0 1px 0 var(--glass-line);transform:translateX(calc(var(--i)*100%));transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.glass .acts{display:flex;align-items:center;gap:10px}
+.glass .btn{border:0;border-radius:999px;min-block-size:50px;padding:0 22px;transition:transform .2s}
+.glass .btn:active{transform:scale(.96)}
+.glass .btn:not(.primary){background:var(--glass)}
+.glass .btn.primary{background:var(--tint)}
+/* Content fades out under the floating bar, as iOS does */
+.glass::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:110px;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg),transparent);opacity:.75}
+
+/* Readable for everyone: solid when glass isn't supported or isn't wanted */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.g,.glass .btn:not(.primary){background:var(--glass-solid)}.glass .btn.primary{background:var(--brand)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.g,.glass .btn:not(.primary){background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}.glass .btn.primary{background:var(--brand)}}
+@media (prefers-reduced-motion:reduce){.lens,.glass .tab,.glass .btn{transition:none}}
+
+/* On a phone: one version at a time, full screen, so it can be judged in real Safari */
+.only-small{display:none}
+@media (max-width:880px){
+  .only-small{display:flex}
+  .stage{padding:0}
+  figure{inline-size:100%}
+  figcaption{display:none}
+  body[data-look="glass"] .f-now,body[data-look="now"] .f-glass{display:none}
+  .phone{inline-size:100%;max-block-size:none;border:0;border-radius:0;box-shadow:none;--safe:env(safe-area-inset-bottom)}
+}
+</style>
+</head>
+<body data-look="glass">
+<div class="controls" role="group" aria-label="Mockup controls">
+  <div class="pick only-small" data-set="look"><button data-v="now">Today</button><button data-v="glass">Glass</button></div>
+  <div class="pick" data-set="bar"><button data-v="tabs">Tabs</button><button data-v="acts">Back / Next</button></div>
+  <div class="pick" data-set="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
+  <div class="pick" data-set="lang"><button data-v="es">ES</button><button data-v="en">EN</button></div>
+</div>
+<div class="stage">
+  <figure class="f-now"><figcaption>Today</figcaption><div class="phone now"></div></figure>
+  <figure class="f-glass"><figcaption>Glass</figcaption><div class="phone glass"></div></figure>
+</div>
+<script>
+const ICO={
+ home:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M14.2 16.6l2 2 3.4-3.8"/>',
+ people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.4.2 4 1.8 4.5 4.3"/>',
+ house:'<rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2M11 20.5v-3h2v3"/>',
+ groups:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5h2v5M12.5 20v-5h2v5"/>',
+ chat:'<path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6l-4.5 4v-4H7a2.5 2.5 0 0 1-2.5-2.5z"/>'};
+const T={
+ en:{nav:'Main sections',tabs:['Home','People','Homes','Groups','Messages'],h:'Homes for sale',lead:'Made-up homes, for this mockup only',bed:'bedrooms',back:'Back',next:'Next'},
+ es:{nav:'Secciones principales',tabs:['Inicio','Personas','Viviendas','Grupos','Mensajes'],h:'Viviendas en venta',lead:'Viviendas inventadas, solo para esta maqueta',bed:'habitaciones',back:'Atrás',next:'Siguiente'}};
+const HOMES=[['245.000 €','Ruzafa, Valencia',4,'#f7b267','#f4845f','#7a3b2e'],['198.000 €','Delicias, Zaragoza',3,'#8ecae6','#219ebc','#f1faee'],['310.000 €','Triana, Sevilla',5,'#ffd166','#ef476f','#fff3d6'],
+ ['176.000 €','El Carmen, Murcia',3,'#95d5b2','#2d6a4f','#e9f5db'],['289.000 €','Teatinos, Málaga',4,'#cdb4db','#5e548e','#fbe9ff'],['221.000 €','Benimaclet, Valencia',4,'#bde0fe','#e07a5f','#3d405b']];
+const S={look:'glass',bar:'tabs',theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',lang:'en',tab:2};
+const photo=h=>`<svg class="photo" viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="170" fill="${h[3]}"/><circle cx="300" cy="38" r="20" fill="#fff" opacity=".7"/><path d="M0 170V92h70V60h90v42h60V44h84v50h56v76z" fill="${h[4]}"/><g fill="${h[5]}"><path d="M86 76h14v20H86zM118 76h14v20h-14zM86 112h14v20H86zM118 112h14v20h-14zM236 62h14v20h-14zM270 62h14v20h-14zM236 98h14v20h-14zM270 98h14v20h-14zM20 110h14v20H20zM180 120h14v20h-14zM320 112h14v20h-14z"/></g></svg>`;
+function build(){
+  const t=T[S.lang];
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('.phone').forEach(p=>{
+    const g=p.classList.contains('glass'),old=p.querySelector('.scroll'),y=old?old.scrollTop:0;
+    const tabs=t.tabs.map((n,i)=>`<button class="tab" data-i="${i}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${Object.values(ICO)[i]}</svg><span>${n}</span>${i===4?'<span class="count">2</span>':''}</button>`).join('');
+    p.innerHTML=`<div class="scroll" tabindex="0"><h2>${t.h}</h2><p class="lead">${t.lead}</p>${HOMES.map(h=>`<article class="card">${photo(h)}<div><b>${h[0]}</b><p>${h[1]} · ${h[2]} ${t.bed}</p></div></article>`).join('')}</div>`+
+      (S.bar==='tabs'?`<nav class="bar" aria-label="${t.nav}"><div class="tabs${g?' g':''}">${g?'<span class="lens"></span>':''}${tabs}</div></nav>`
+        :`<div class="bar acts"><button class="btn${g?' g':''}">${t.back}</button><span class="grow"></span><button class="btn primary${g?' g':''}">${t.next}</button></div>`);
+    p.querySelector('.scroll').scrollTop=y;
+  });
+  mark();
+}
+function mark(){
+  document.documentElement.dataset.theme=S.theme;document.body.dataset.look=S.look;
+  document.querySelectorAll('.pick').forEach(k=>k.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k.dataset.set])));
+  document.querySelectorAll('.tab').forEach(b=>+b.dataset.i===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.lens').forEach(l=>l.style.setProperty('--i',S.tab));
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.pick button'),tab=e.target.closest('.tab');
+  if(p){const k=p.parentNode.dataset.set;S[k]=p.dataset.v;k==='bar'||k==='lang'?build():mark();}
+  if(tab){S.tab=+tab.dataset.i;mark();}
+});
+/* The two phones scroll together, so the same content sits behind both bars */
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('scroll'))document.querySelectorAll('.scroll').forEach(s=>{if(s!==e.target&&Math.abs(s.scrollTop-e.target.scrollTop)>1)s.scrollTop=e.target.scrollTop;});},true);
+build();
+</script>
+</body>
+</html>

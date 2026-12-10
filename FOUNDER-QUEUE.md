@@ -4,11 +4,30 @@ Agents add requests here. Sam replies by writing **ANSWER:** under an item. The 
 
 ## Open
 
+### F-065 · The repository is public on GitHub: make it private again? · by 2026-12-11
+**Why:** While opening pull request #1 on 2026-12-10, GitHub showed `project-juntos` as public (`gh repo view`: PUBLIC). README.md, AGENTS.md and D-022 say it's private, and only you change that. Anyone can read the strategy, research, decisions and this queue, including notes about your job (R-008, D-025). GitHub's event list shows no switch to public since 2026-11-22, so it may have been public from the start (not confirmed).
+**Options:** A. make it private (Settings › General › Danger Zone › Change visibility); B. keep it public on purpose, and we update README.md, AGENTS.md and D-022.
+**Recommendation:** A, today. Deploys carry on: Actions used about 92 minutes in the last 30 days, against 2,000 free minutes a month for private repositories on GitHub Free (Reported).
+**If no answer:** it stays public.
+
+### F-064 · Review the new front page and merge its pull request · by 2026-12-14
+**Why:** On 2026-12-10 Sam asked for a front page that says what the app is and why it's different, with an intro animation, "Make people want to sign-up. New PR into main" (B-117, D-067). It's built and tested (browser test 136 of 136) in pull request #1 from `session-44-landing`, with screenshots. It changes public wording and shows three official figures with their sources. His words covered building it and opening the pull request, not merging or deploying. It also fixes the .NET tests, which have failed since 2026-12-06 because of a fixed date in the test set-up (B-118). Until it's merged, every App run on `main` stops at the tests and deploys nothing, including a "deploy to production" for F-062.
+**Ask:** look at the pull request and merge it when you're happy (that deploys the test slot only, https://compicasa-test.azurewebsites.net); look at it on your phone, signed out; then say "deploy to production". Production gets everything on `main`, so that also puts "renting out first" live (F-062).
+**Recommendation:** merge, check on your phone, then deploy to production.
+**If no answer:** nothing changes on either site.
+
+### F-063 · Glass bottom bars in the app? · by 2026-12-15
+**Why:** Sam asked on 2026-12-08 whether the bottom buttons could be iOS-style native glass. A website can't use Apple's own controls, but CSS gets close; the mockup is `prototype/glass-bar-mockup.html` (B-116).
+**Options:** A. build the CSS glass version for all phones; B. keep today's bars; C. Apple's real tab bar, which needs an App Store app (B-032, planned only once there are real users).
+**Recommendation:** A, then C only if a store app happens anyway.
+**If no answer:** the app stays as it is.
+
 ### F-062 · Put "renting out first" on the test slot, then live · by 2026-12-08 · PARTLY ANSWERED 2026-12-05: Sam in Claude Code: "push" (push `main`, which deploys to the test slot only). Production still needs his "deploy to production"
 **Why:** B-114 is built and tested locally (132 .NET tests, browser test 128 of 128): the front page and sign-up lead with renting out, and each home a letting group sees shows an estimated rent and what each owner puts in and has left each month, with cash or a mortgage. Screenshots were shown in Claude Code. It changes public wording on the front page.
 **Ask:** say "push" to put it on the test slot (https://compicasa-test.azurewebsites.net, made-up people) and look there; then "deploy to production" when you're happy.
 **Recommendation:** push now; production after you've tried it on your phone.
 **If no answer:** it stays local; nothing changes on either site.
+**Note (2026-12-10, Session 44):** since 2026-12-06 the .NET tests fail on `main` because of a fixed date in the test set-up, and a "deploy to production" runs them first, so it would stop there and deploy nothing. The fix is in pull request #1 (B-118, F-064): merge that first.
 
 ### F-061 · Refocus on buying to let out (or renting together)? · by 2026-12-12 · CLOSED 2026-12-05: Sam in Claude Code: "Go with B and lets see what it looks like." (D-066). Covers building B-114 and showing it to him; not a push, deploy or change to the money-matching rule
 **Context (Sam, 2026-12-05, in Claude Code):** "I think we should reorientate this app. The problem of people being co-liable for a mortgage is too great a risk for living with someone you don't know. On the other hand, sharing a mortgage to rent out is a lot less risky. So we should rejig the focus. It's to buy a house to rent, or find a house to rent with others… People could if they really wanted also live with each other but that shouldn't be the focus." He asked for research and critiques first; not yet a decision.

@@ -227,8 +227,60 @@ ${onLanding?`<h2>${esc(t('lJoinH'))}</h2>`:`<h2>${esc(t('authH'))}</h2>`}
 </div>
 ${body}</section>`;
 }
-/* The front page for visitors (B-035, B-083): the idea, a shared home drawn as a floor plan (each household's bedroom in
-   its colour, the rest shared), how it works, what we aren't, then sign in or sign up on the same page */
+/* The front page for visitors (B-035, B-083, B-117): the hook beside the intro film, the problem in three figures, the two
+   ways to use it, how it works beside the story, why it's different, what we aren't and questions, then sign up on the
+   same page. intro.js raises each section into view once and shows the sign-up bar whenever the hero's buttons aren't wholly in sight. */
+const LICO={
+  key:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6 19 4.5M15.6 7.9l2.4 2.4M13.6 9.9l1.8 1.8"/></svg>',
+  lock:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>',
+  eye:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-6 9-6c1.6 0 3 .4 4.2 1M21 12s-3.2 6-9 6c-1.6 0-3-.4-4.2-1M9.9 14.1a3 3 0 0 1 4.2-4.2M4.5 19.5l15-15"/></svg>',
+  chart:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15.5l3.5-4 3 2.5 5-6"/></svg>',
+  shield:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9v-5zM9 12l2.2 2.2 3.8-4"/></svg>',
+  spark:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9L11 18.5l-1.9-5.6L3.5 11l5.6-1.9zM18.5 15.5v4M16.5 17.5h4"/></svg>',
+  check:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  arrow:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+function viewLanding(){
+  const kick=t('lKick'),inv=!!(S.config&&S.config.invite),ico=k=>LICO[k]||ICONS[k]||'';
+  const num=(v,d)=>{try{return new Intl.NumberFormat(LANG,{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);}catch(e){return String(v);}};
+  const src=(url,name)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}<span class="sr"> ${esc(t('lNewTab'))}</span></a>`;
+  const signup=(cls,label)=>`<button type="button" class="btn primary ${cls}" data-action="land-auth" data-id="signup">${esc(label)}${LICO.arrow}</button>`;
+  const invLine=inv?`<p class="linv">${esc(t('lInv'))} <a href="#contact">${esc(t('lInvAsk'))}</a></p>`:'';
+  const perks=`<ul class="lperks">${t('lPerks').map(p=>`<li>${LICO.check}${esc(p)}</li>`).join('')}</ul>`;
+  const plan=`<figure class="lplan">${landingPlan()}<figcaption><span class="lkey"><i class="h-a"></i>${esc(t('lA'))}</span><span class="lkey"><i class="h-b"></i>${esc(t('lB'))}</span><span class="lkey"><i class="h-c"></i>${esc(t('lC'))}</span><p class="hint">${esc(t('lPlanCap'))}. ${esc(t('lPlanHint'))}</p></figcaption></figure>`;
+  const story=window.Story?'<figure class="lplan story" id="story"></figure>':plan;
+  // The intro film leads; the story then explains how it works. Without the film, the story leads as before.
+  const heroFig=window.Intro?'<figure class="intro" id="intro"></figure>':story,howFig=window.Intro?story:'';
+  const stats=t('lStats').map(s=>{const n=num(s.v,s.dec);return `<li class="lstat lst"><p class="lstat-n"><span aria-hidden="true">${esc(s.pre)}<span data-count="${s.v}" data-dec="${s.dec}">${esc(n)}</span><small>${esc(s.unit)}</small></span><span class="sr">${esc(s.pre+n+s.unit)}</span></p>
+<p class="lstat-t">${esc(s.text)}</p><p class="lsrc">${esc(t('lSrc'))} ${src(s.url,s.src)}</p></li>`;}).join('');
+  const ways=t('lWays').map((w,i)=>`<article class="lway lst${i?'':' lway-let'}"><div class="lway-top"><span class="lico">${ico(i?'groups':'key')}</span>${w.badge?`<span class="lbadge">${esc(w.badge)}</span>`:''}</div>
+<h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><ul class="lchips">${w.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></article>`).join('');
+  const how=t('lSteps').map(x=>`<li class="lst"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join('');
+  const diff=t('lDiff').map((d,i)=>`<li class="ldc ldc-${i+1} lst"><span class="lico">${ico(d[0])}</span><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p></li>`).join('');
+  return `<div class="landing">
+<section class="lhero" aria-labelledby="lhero-h">
+<div class="lhero-top"><p class="leyebrow"><span class="ldot" aria-hidden="true"></span>${esc(t('lEyebrow'))}</p>
+<h2 id="lhero-h"><span class="lq">${esc(t('lHeroH1'))}</span> <span class="lgrad">${esc(t('lHeroH2'))}</span></h2></div>
+<div class="lhero-fig">${heroFig}</div>
+<div class="lhero-rest"><p class="lead">${esc(t('lHeroLead'))}</p>
+<div class="lctas">${signup('lbig',t('lCtaUp'))}<button type="button" class="btn lghost" data-action="land-auth" data-id="signin">${esc(t('lCtaIn'))}</button></div>
+${perks}<p class="lnote">${esc(t('lNote'))}</p>${invLine}</div></section>
+<section class="lsec lprob" data-rv="prob"><p class="lkick">${esc(kick.prob)}</p><h2>${esc(t('lProbH'))}</h2>
+<ul class="lstats">${stats}</ul><p class="lpunch lst">${LICO.arrow}<span>${esc(t('lProbPunch'))}</span></p></section>
+<section class="lsec" data-rv="ways"><p class="lkick">${esc(kick.ways)}</p><h2>${esc(t('lWaysH'))}</h2><p class="lead">${esc(t('lWaysLead'))}</p><div class="lways">${ways}</div></section>
+<section class="lsec lhow${howFig?'':' lhow-solo'}" data-rv="how"><div class="lhow-copy"><p class="lkick">${esc(kick.how)}</p><h2>${esc(t('lHowH'))}</h2><p class="lead">${esc(t('lHowLead'))}</p><ol class="lsteps">${how}</ol></div>${howFig}</section>
+<section class="lsec" data-rv="diff"><p class="lkick">${esc(kick.diff)}</p><h2>${esc(t('lDiffH'))}</h2><p class="lead">${esc(t('lDiffLead'))}</p><ul class="ldiff">${diff}</ul></section>
+<section class="lsec ltrust" data-rv="trust"><p class="lkick">${esc(kick.trust)}</p>
+<div class="lnot"><h2>${esc(t('lNotH'))}</h2><ul>${t('lNot').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="lfaq"><h2>${esc(t('lFaqH'))}</h2><div class="faq mt-s">${t('lFaq').map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}</div></div></section>
+<section class="ljoin" data-rv="join"><div class="ljoin-copy"><p class="lkick">${esc(kick.join)}</p><h2>${esc(t('lJoinH2'))}</h2><p class="lead">${esc(t('lJoinSub'))}</p>
+<ol class="ljlist">${t('lJoinList').map(x=>`<li class="lst">${esc(x)}</li>`).join('')}</ol>${invLine}</div>
+${viewAuth(true)}</section>
+<div class="lstick"><p>${esc(t('lStick'))}</p>${signup('',t('lCtaUp'))}</div>
+</div>`;
+}
+/* A shared home drawn as a floor plan (B-035): each household's bedroom in its colour, the rest shared. Shown only if
+   story.js is missing. */
 function landingPlan(){
   const room=(x,y,w,h,cls,r)=>`<rect class="lp-room ${cls} ${r}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   const label=(x,y,name,sub,r)=>`<text class="lp-o ${r}" x="${x}" y="${y}" text-anchor="middle">${esc(name)}</text><text class="lp-t" x="${x}" y="${y+16}" text-anchor="middle">${esc(sub)}</text>`;
@@ -241,19 +293,6 @@ ${room(10,10,108,98,'h-a','r1')}${room(118,10,124,98,'h-b','r2')}${room(242,10,1
 ${label(64,56,t('lA'),t('lBed'),'r1')}${label(180,56,t('lB'),t('lBed'),'r2')}${label(296,56,t('lC'),t('lBed'),'r3')}
 ${shared(48,142,t('lBath'))}${shared(48,201,t('lKitchen'))}${shared(184,172,t('lLiving'))}${shared(316,172,t('lTerrace'))}
 </svg>`;
-}
-function viewLanding(){
-  const how=t('lSteps').map(x=>`<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join('');
-  return `<div class="landing">
-<section class="lhero"><div><h2>${esc(t('lHeroH'))}</h2><p class="lead">${esc(t('lHeroLead'))}</p>
-<div class="lctas"><button type="button" class="btn primary" data-action="land-auth" data-id="signup">${esc(t('lCtaUp'))}</button><button type="button" class="btn" data-action="land-auth" data-id="signin">${esc(t('lCtaIn'))}</button></div>
-<p class="lnote">${esc(t('lNote'))}</p></div>
-${window.Story?'<figure class="lplan story" id="story"></figure>':`<figure class="lplan">${landingPlan()}<figcaption><span class="lkey"><i class="h-a"></i>${esc(t('lA'))}</span><span class="lkey"><i class="h-b"></i>${esc(t('lB'))}</span><span class="lkey"><i class="h-c"></i>${esc(t('lC'))}</span><p class="hint">${esc(t('lPlanCap'))}. ${esc(t('lPlanHint'))}</p></figcaption></figure>`}</section>
-<section class="lsec"><h2>${esc(t('lHowH'))}</h2><p class="lead">${esc(t('lHowLead'))}</p><ol class="lsteps">${how}</ol></section>
-<section class="ljoin">${viewAuth(true)}
-<div class="lnot lsec"><h2>${esc(t('lNotH'))}</h2><ul>${t('lNot').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h2>${esc(t('lFaqH'))}</h2><div class="faq mt-s">${t('lFaq').map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}</div></div></section>
-</div>`;
 }
 /* From the front page's buttons: the right form, scrolled to, with the first field ready */
 function landAuth(mode){
@@ -1675,6 +1714,7 @@ function render(){
   app.innerHTML=S.view?(S.view==='help'?viewHelp():S.view==='sources'?viewSources():S.view==='funnel'?viewFunnel():S.view==='contact'?viewContact():S.view==='inbox'?viewInbox():S.view==='reports'?viewReports():S.view==='feedback'?viewFeedback():viewLegal(S.view)):(!S.me?viewLanding():(S.me.suspension?viewSuspended():(!S.me.onboarded?viewWizard():(views[S.tab]||viewGroups)())));
   applyStyles(app);
   if(window.Story)Story.mount(app);
+  if(window.Intro)Intro.mount(app);
   if(document.getElementById('hx-results'))updateHomes();
   drawCharts(app);
   renderBar();

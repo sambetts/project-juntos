@@ -1,10 +1,13 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Compicasa.Api;
 using Compicasa.Core;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Mvc.Testing.Handlers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 
@@ -35,7 +38,7 @@ public class AppFactory : WebApplicationFactory<Program>
 
     public HttpClient Browser()
     {
-        var c = CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, BaseAddress = new Uri("https://localhost") });
+        var c = CreateDefaultClient(new Uri("https://localhost"), new RedirectHandler(), new CookieContainerHandler(), new CookiesOnTestClock(Clock));
         c.DefaultRequestHeaders.Add(Api.Api.CsrfHeader, "1");
         return c;
     }
@@ -56,6 +59,30 @@ public class AppFactory : WebApplicationFactory<Program>
         base.Dispose(disposing);
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
         try { File.Delete(_db); } catch (IOException) { }
+    }
+}
+
+/// <summary>Puts the browser's cookie jar on the test's clock. The app dates its 14-day sign-in cookie by the test's clock
+/// (22 November 2026), but the jar judges expiry by the real date, so from 6 December 2026 it dropped every sign-in cookie at
+/// once. Each cookie's expiry is moved to the same distance from the real time as it has from the test's time, so a
+/// cookie that is still valid stays valid and an expired one (signing out) is still removed.</summary>
+sealed class CookiesOnTestClock(TimeProvider clock) : DelegatingHandler
+{
+    static readonly Regex Expires = new(@"(?<=;\s*expires=)[^;]+", RegexOptions.IgnoreCase);
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var r = await base.SendAsync(request, ct);
+        if (r.Headers.TryGetValues("Set-Cookie", out var cookies))
+        {
+            var moved = cookies.Select(v => Expires.Replace(v, m =>
+                DateTimeOffset.TryParse(m.Value, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at)
+                    ? (DateTimeOffset.UtcNow + (at - clock.GetUtcNow())).ToString("r", CultureInfo.InvariantCulture)
+                    : m.Value)).ToList();
+            r.Headers.Remove("Set-Cookie");
+            r.Headers.TryAddWithoutValidation("Set-Cookie", moved);
+        }
+        return r;
     }
 }
 
